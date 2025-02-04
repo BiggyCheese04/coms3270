@@ -1,0 +1,16 @@
+2/1/2025 8:00pm: Set up dungeon_generator.c, created Makefile, created README to update later. 
+         8:43pm: Created skeleton of script and declared potential methods and global variables. 
+         9:30pm: Implemented board_setup() method for setting up dungeon border.
+        10:35pm: Implemented print_dungeon() to test output. Will update to add borders.
+
+2/2/2025 5:30pm: Updated print_dungeon() to also draw a border. 
+                 Implemented create_rooms() along with is_valid_room() to generate at least 6 random rooms with minimum width and height constraints. Consistently generates 6 rooms, but does not seem to generate more. Will update.
+        10:30pm: Implemented a connect_rooms() method. 
+                 Need to debug issue with corridors appearing inside of rooms.
+
+2/3/2025 8:00pm: Updated connect_rooms to prevent corridors from appearing inside rooms.
+         8:35pm: Implemeted place_stairs() to randomly place one "down" stair and one "up" stair.
+                 May come back to this to attempt to generate more stairs.
+
+
+          

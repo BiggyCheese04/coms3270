@@ -1,0 +1,4 @@
+This word search game takes allows users to specify the size of our word search table and pass an unbounded number of words as arguments to fill our table with. We first initialize an empty table and attempt to insert each word in our 4 directions (rightward, downward, diagonal down, or diagonal up). Then, once inserted, we print our "answer key", which is just our grid that has been filled with our only our words. Finally, we randomly populate the remaining unused spots with random letters and print a second table representing our actual "word search puzzle".
+
+To run this script, run the "make" command or manually run "gcc word_search.c -o word_search" in the terminal. 
+Usage: .\a0 <size> <word1> ... <wordn> 
