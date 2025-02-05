@@ -1,0 +1,4 @@
+This implemtation of a dungeon generator begins by initializing our 80x21 board with empty spaces, ' '. We then attempt to randomly place between 6 and 10 rooms that are at least 4 spaces wide and 3 spaces high, iterating until we get the desired number of valid rooms. We then connect our rooms with corridors, ensuring each room n is connected with rooms 1 - (n - 1). Once connected, we then randomly place 1 or 2 up '<' or down '>' stairs within our rooms. Once our dungeon board is generated, we print our generated dungeon along with borders. 
+
+To run this script, run the "make" command or manually run "gcc dungeon_generator.c -o dungeon_generator" in the terminal. Then, execute with the below usage.
+Usage: ./dungeon_generator
