@@ -8,9 +8,11 @@
         10:30pm: Implemented a connect_rooms() method. 
                  Need to debug issue with corridors appearing inside of rooms.
 
-2/3/2025 8:00pm: Updated connect_rooms to prevent corridors from appearing inside rooms.
-         8:35pm: Implemeted place_stairs() to randomly place one "down" stair and one "up" stair.
+2/3/2025 8:00pm: Updated connect_rooms() to prevent corridors from appearing inside rooms. Corridors are straight.
+         9:15pm: Implemeted place_stairs() to randomly place one "down" stair and one "up" stair.
                  May come back to this to attempt to generate more stairs.
-
-
+                 
+2/4/2025 2:40pm : Updated place_rooms() to place between 6 and 10 rooms instead of just 6 rooms.
+         7:45pm : Updated place_stairs() to place between 1 and 2 up or down stairs for some more variation.
+                  This is the current version of the dungeon generator
           

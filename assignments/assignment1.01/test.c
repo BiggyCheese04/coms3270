@@ -12,11 +12,14 @@ static int max_room_height = 7;
 
 
 typedef struct {
-    int x, y, width, height;
+    int x; //top left x-coord
+    int y; //top left y-coord
+    int width; //width of room
+    int height; //height of room
 } Room;
 
-char dungeon[HEIGHT][WIDTH];
-Room rooms[MIN_ROOMS];
+char dungeon[HEIGHT][WIDTH];    //our dungeon
+Room rooms[MIN_ROOMS];  //might look at this for number of rooms later
 int room_count = 0;
 
 void init_dungeon() {

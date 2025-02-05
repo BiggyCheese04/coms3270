@@ -4,8 +4,10 @@
 #include "queue.h" //include something we made ourselves
                     //looks wherever compiler is run
 
+
 int queue_init(struct queue *q){
-    q->front = q->back = NULL; //front and back get null
+    //q->front = q->back = NULL; //front and back get null
+   // q->front = q->back = (void *)1; //front and back get null
     q->length = 0; //length of 0
     
     return 0; //always return 0 for success since this particular implementation cannot fail

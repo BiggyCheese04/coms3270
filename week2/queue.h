@@ -17,18 +17,21 @@
 4. Code reusability - allows multiple .c files to include the same declarations without redundancy
 */
 
-/*
-here, we are defining an interface for a queue data structure
-*/
-struct queue_node {
-    struct queue_node *next;
-    int data;
-};
 
-struct queue {
-    struct queue_node *front, *back;
+typedef struct queue_node queue_node;
+
+typedef struct queue_node {
+    queue_node *next;
+    int data;
+} queue_node;
+
+//typedef extant_type new_name;
+
+
+typedef struct queue {
+    queue_node *front, *back;
     int length;
-};
+} queue;
 
 //interface for our methods to implement
 int queue_init(struct queue *q);
