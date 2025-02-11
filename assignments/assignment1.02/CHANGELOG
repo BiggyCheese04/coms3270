@@ -1,0 +1,3 @@
+2/9/2025 5:00pm: Updated dungeon_generator to place PC in top left corner of room 0.
+         6:34pm: Added harness for each cell and made room memory allocation dynamic.
+         7:05pm: Created skeleton of save_load.c and updated Makefile.

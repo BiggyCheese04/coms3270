@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <time.h> //for randimization seeding
+#include <time.h> //for randomization seeding
 
 //constants for dungeon dimensions and other properties
 #define BOARD_WIDTH 80

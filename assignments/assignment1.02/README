@@ -1,0 +1,4 @@
+This <explain implementation>
+
+To run our save_load script, run the "make" command or manually run "gcc save_load.c -o save_load" in the terminal. Then, execute with the below usage.
+Usage: ./save_load <switch> <file>
