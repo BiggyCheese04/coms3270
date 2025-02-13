@@ -1,10 +1,7 @@
-all: dungeon_generator save_load
+all: roguelike_game
 
-dungeon_generator: dungeon_generator.c
-	gcc dungeon_generator.c -o dungeon_generator -Wall -Werror
-
-save_load: save_load.c
-	gcc save_load.c -o save_load -Wall -Werror
+roguelike_game: main.c dungeon_generator.c save_load.c
+	gcc main.c dungeon_generator.c save_load.c -o roguelike_game -Wall -Werror
 
 clean:
-	rm -f dungeon_generator save_load*~
+	rm -f roguelike_game
