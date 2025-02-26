@@ -1,0 +1,5 @@
+2/16/2025 5:01pm: Reorganized file directories for project.
+          7:37pm: Created an implementation of a MinHeap priority queue for our pathfinding. Outlined methods to implement in our MinHeap. Also outlined main to show what we will need to do for this assignment.
+
+2/17/2025 3:12pm: Implemented helper methods for our MinHeap structure to use later.
+          6:34pm: Created a working implementation of pathfinding method for non-tunneling monsters! Implemented a print_non_tunneling methoed to test output as well. Updated main to test our code.
