@@ -31,7 +31,7 @@ int main(int argc, char *argv[]) {
             srand(time(NULL));
             generate_dungeon(&d);
         } else {
-            printf("Dungeon loaded successfully!\n");
+            printf("\nDungeon loaded successfully!\n");
         }
     } else {
         srand(time(NULL));
@@ -46,7 +46,7 @@ int main(int argc, char *argv[]) {
         if (save_dungeon(&d) != 0) {
             fprintf(stderr, "Failed to save dungeon.\n");
         } else {
-            printf("Dungeon successfully saved.\n");
+            printf("\nDungeon generated and saved successfully!:\n");
         }
     }
 

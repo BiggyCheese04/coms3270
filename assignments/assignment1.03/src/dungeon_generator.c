@@ -198,18 +198,18 @@ void print_dungeon(Dungeon *d) {
     printf("-\n");
 
     //print contents of our dungeon
-    for (int y = 1; y < BOARD_HEIGHT - 1; y++) {
-        printf("|");
+    for (int y = 0; y < BOARD_HEIGHT; y++) {
+        printf("|");    //print left border
         for (int x = 0; x < BOARD_WIDTH; x++) {
             putchar(d->dungeon[y][x].value);
         }
-        printf("|\n");
+        printf("|\n");  //print right border
     }
 
     //print bottom border
     printf("-");
     for (int x = 0; x < BOARD_WIDTH; x++) printf("-");
-    printf("-\n");
+    printf("-\n"); 
 }
 
 /*

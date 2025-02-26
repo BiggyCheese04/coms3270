@@ -1,7 +1,9 @@
-This implementation adds save/load functionality to our game. When running ./roguelike_game ```--save```, we randomly generate a new dungeon (with the default name "dungeon"), display it, and save it to our .rlg327 directory. Similarly, we can use the ```--load``` switch to read our binary file from the .rlg327 directory, extract its data, build our dungeon from this data, and then display our loaded dungeon before exiting. Currently, for simplicity, both of the switches specifically save and load dungeons that are named "dungeon".
+This implementation adds pathfinding to our roguelike game. Now, whenever we generate, save, or load a dungeon, we also generate distance maps for both tunneling and nontunneling monsters. To do this, our code implements Dijkstra's algorithm with a MinHeap priority queue to calculate the distance to any point in our dungeon starting from our PC. The distances/weights are calculated as the cost of moving FROM A NEIGHBORING CELL TO OUR PC while still only calculating hte distances from the PC to every point in the dungeon for efficiency.
 
-To run our save_load script, run the "make" command to quickly compile our source code files. Then, execute with the below usage.
+When we call our run_pathfinding_methods function from main, we calculate our distance maps for each monster and then render, in order, the nontunneling and tunneling distance maps. For our nontunneling distance maps, we are marking unreachable, yet walkable, cells with an 'X' for debugging and visualization purposes. Currently, our '''--save''' and '''--load''' switches still specifically save and load dungeons that are named "dungeon".
+
+To run our script, run the "make" command to quickly compile our source code files. Then, execute with the following usage.
 Usage: 
 ```
-./roguelike_game <switch>
+./roguelike_game <optional_switch>
 ```

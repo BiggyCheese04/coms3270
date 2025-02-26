@@ -4,6 +4,10 @@
 2/17/2025 3:12pm: Implemented helper methods for our MinHeap structure to use later.
           6:34pm: Created a working implementation of pathfinding method for non-tunneling monsters! Implemented a print_non_tunneling methoed to test output as well. Updated main to test our code.
 
-2/25/2025
+2/22/2025 6:37pm: Implemented a pathfinding method for tunneling monsters along with print method to test. Does not quite work as expected, so I will need to debug.
+          9:20pm: Refactored dungeon structs to dynamically allocate memory for rooms and stairs for extendability later on. Currently debugging with special dungeons. 
 
-2/26/2025
+2/24/2025 7:32pm: Corrected pathfinding algorithm for tunneling monsters! Issue was that I was treating the pathfinding as if the PC was moving towards neighboring cells instead of the monsters moving towards my PC. 
+
+2/26/2025 2:26pm: Cleaned up pathfinding code to use a common pathfinding method for code reuse.
+          4:16pm: Refactored distance map printing methods to use one common method witha flag parameter to print distance maps of both tunneling and nontunneling monsters. For nontunneling monsters, unreachable (yet walkable) cells are marked with 'X' for debugging/visual purposes.

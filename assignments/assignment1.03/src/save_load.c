@@ -116,6 +116,7 @@ int load_dungeon(Dungeon *d) {
     char *path = get_save_path();
     if (!path) return -1;
     printf("Loading dungeon from %s\n", path);
+    printf(".....\n");
 
     FILE *file = fopen(path, "rb");
     if (!file) {
@@ -231,6 +232,7 @@ int load_dungeon(Dungeon *d) {
         free(path);
         return -1;
     }
+
     for (int i = 0; i < d->num_down_stairs; i++) {
         uint8_t stair_data[2];
         fread(stair_data, sizeof(uint8_t), 2, file);
