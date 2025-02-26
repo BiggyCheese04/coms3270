@@ -2,8 +2,8 @@
 #include <string.h>
 #include <stdlib.h>
 #include <time.h>
-#include "dungeon.h"
-#include "pathfinding.c"
+#include "dungeon_related/dungeon.h" //updated file path
+#include "utils_and_features/pathfinding.c" //updated file path
 
 /**
  * Main entry point for our game. 

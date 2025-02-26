@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <limits.h>
-#include "dungeon.h"
+#include "../dungeon_related/dungeon.h" //updated file path
 
 /**
  * This file handles the pathfinding algorithms for the monsters in our game.

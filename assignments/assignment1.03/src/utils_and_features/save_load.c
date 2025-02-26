@@ -3,7 +3,7 @@
 #include <string.h>
 #include <stdint.h>
 #include <endian.h>
-#include "dungeon.h"
+#include "../dungeon_related/dungeon.h" //updated file path
 
 /*
 * This file handles the saving and loading of our dungeon. 
