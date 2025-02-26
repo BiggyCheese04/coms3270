@@ -1,17 +1,21 @@
 #include <stdio.h>
 #include <string.h>
-#include "dungeon.h"
-#include <time.h>
 #include <stdlib.h>
+#include <time.h>
+#include "dungeon.h"
 #include "pathfinding.c"
 
-int main(int argc, char *argv[]) 
-{
-    Dungeon d;
+/**
+ * Main entry point for our game. 
+ * Handles saving and loading of dungeons (when specified), as well as generating new dungeons.
+ * Also runs pathfinding algorithms for both tunneling and non-tunneling monsters.
+ */
+int main(int argc, char *argv[]) {
+    Dungeon d = {0};
     int save = 0;
     int load = 0;
 
-    // Check command-line arguments
+    //check command-line args
     for (int i = 1; i < argc; i++) {
         if (strcmp(argv[i], "--save") == 0) {
             save = 1;
@@ -20,24 +24,24 @@ int main(int argc, char *argv[])
         }
     }
 
-    // Load or generate dungeon
+    //load or generate new dungeon
     if (load) {
         if (load_dungeon(&d) != 0) {
             fprintf(stderr, "Failed to load dungeon; generating a new dungeon.\n");
             srand(time(NULL));
             generate_dungeon(&d);
         } else {
-            printf("Dungeon loaded successfully! :3\n");
+            printf("Dungeon loaded successfully!\n");
         }
     } else {
         srand(time(NULL));
         generate_dungeon(&d);
     }
 
-    //Print regular dungeon
+    //print our dungeon!
     print_dungeon(&d);
 
-    // Save dungeon if requested
+    //save dungeon if requested
     if (save) {
         if (save_dungeon(&d) != 0) {
             fprintf(stderr, "Failed to save dungeon.\n");
@@ -46,7 +50,12 @@ int main(int argc, char *argv[])
         }
     }
 
-    run_pathfinding(&d);
+    //run pathfinding for both tunneling and non-tunneling monsters.
+    //Also prints distance maps for both monster types
+    run_pathfinding_methods(&d);
+    
 
+    //free dynamically allocated memory to prevent memory leak
+    destroy_dungeon(&d);
     return 0;
 }
