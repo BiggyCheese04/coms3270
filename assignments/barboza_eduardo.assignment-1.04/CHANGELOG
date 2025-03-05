@@ -1,0 +1,11 @@
+3/1/2025 5:03pm: Moved minHeap implementation from pathfinding.c to minHeap.c and minHeap.h for code reuse.
+          6:37pm: Began setting up a scary_monsters.c file for monster and PC movement. Added potential methods for this file to dungeon.h.
+        
+3/2/2025 2:40pm: Updated minHeap.h and Dungeon.h to include some more structs and method declarations, mainly structs pertaining to Monster and Events, as well as     method prototypes.
+         4:28pm: Implemented some of the methods for scary_monsters.c. Updated main to do some testing. Also created pathfinding.h for organization.
+         6:21pm: Began testing monsters.c. Currently running into an issue with floating point errors. Will be debugging.
+
+3/3/2025 8:46pm: Fixed issue causing floating point error.
+         10:15pm: Testing output for our game animation/turns. Board is currenlty static.
+         
+3/4/2025: 7:44pm: Our output is okay for the most part. I had made the mistake of redrawing the dungeon after each event/turn. Will need to update this to update the dungeon output after each PC MOVE so that our "animation" is nicer and does not take a long time. There also might be an issue with monsters/characters not moving as frequently as intended. Will debug.

@@ -1,0 +1,9 @@
+This implementation adds monsters and character movment. 
+
+Currently, our '''--save''' and '''--load''' switches still specifically save and load dungeons that are named "dungeon".
+
+To run our script, run the "make" command to quickly compile our source code files. Then, execute with the following usage.
+Usage: 
+```
+./roguelike_game <optional_switch>
+```
