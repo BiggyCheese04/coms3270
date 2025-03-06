@@ -54,6 +54,7 @@ typedef struct {
     bool is_alive;
 } Player;
 
+//Monster structure
 typedef struct {
     int x;
     int y; 
@@ -80,6 +81,7 @@ static inline int pathnode_compare(const void *a, const void *b) {
     return nodeA->dist - nodeB->dist;
 }
 
+/* STRUCT REPRESENTATION OF AN EVENT - A PLAYER OR MONSTER MOVEMENT*/
 typedef struct {
     int time;
     enum { ACTOR_PLAYER, ACTOR_MONSTER } type;

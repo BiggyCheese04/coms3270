@@ -170,13 +170,11 @@ void run_pathfinding_methods(Dungeon *d) {
     dijkstra_non_tunneling(d, dist_non_tunneling, d->player.x, d->player.y);
     dijkstra_tunneling(d, dist_tunneling, d->player.x, d->player.y);
 
-    //COMMENT OUT FOR NOW
-    //print distance map for non-tunneling monsters
+    //COMMENT OUT FOR NOW - print distance map for non-tunneling monsters
     // printf("\nNon-Tunneling Distance Map:\n");
     // print_distance_map(d, dist_non_tunneling, d->player.x, d->player.y, 1);
 
-    //COMMENT OUT FOR NOW
-    //print distance map for tunneling monsters
+    //COMMENT OUT FOR NOW - print distance map for tunneling monsters
     // printf("\nTunneling Distance Map:\n");
     // print_distance_map(d, dist_tunneling, d->player.x, d->player.y, 0);
 }

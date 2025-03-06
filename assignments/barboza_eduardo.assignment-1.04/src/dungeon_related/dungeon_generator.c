@@ -207,11 +207,11 @@ void print_dungeon(Dungeon *d) {
         printf("|\n");  //print right border
     }
 
-    //debug print
-    printf("PC: (%d, %d)\n", d->player.x, d->player.y);
-    for (int i = 0; i < d->num_monsters; i++) {
-        printf("Monster %d: (%d, %d)\n", i, d->monsters[i].x, d->monsters[i].y);
-    }
+    //DEBUG - print player and monster positions
+    // printf("PC: (%d, %d)\n", d->player.x, d->player.y);
+    // for (int i = 0; i < d->num_monsters; i++) {
+    //     printf("Monster %d: (%d, %d)\n", i, d->monsters[i].x, d->monsters[i].y);
+    // }
 
 
     //print bottom border

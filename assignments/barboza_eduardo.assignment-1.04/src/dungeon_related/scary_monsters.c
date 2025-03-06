@@ -31,9 +31,10 @@ void place_monsters(Dungeon *d, int monster_count) {
             m->y = room->y + 1 + rand() % (room->height - 2);
         } while(d->dungeon[m->y][m->x].hardness != 0);
 
+        // assign monster fields
         m->speed = MONSTER_SPEED_MIN + rand() % (MONSTER_SPEED_MAX - MONSTER_SPEED_MIN + 1);
         m->is_alive = true;
-        m->monster_bits = rand() % 16;
+        m->monster_bits = (uint8_t)(rand() % 16);  //explicit cast to uint8_t JIC lmao
         m->type = "0123456789abcdef"[m->monster_bits];
         m->prev_char = d->dungeon[m->y][m->x].value;
         d->dungeon[m->y][m->x].value = m->type;
@@ -60,6 +61,8 @@ void schedule_next_event(MinHeap *event_queue, void *actor, int current_time, in
 }
 
 /* LINE OF SIGHT CHECK */
+// Bresenham's line algorithm from the wikipedia page
+// https://en.wikipedia.org/wiki/Bresenham%27s_line_algorithm
 bool has_line_of_sight(Dungeon *d, int x1, int y1, int x2, int y2) {
     int dx = abs(x2 - x1), sx = x1 < x2 ? 1 : -1;
     int dy = -abs(y2 - y1), sy = y1 < y2 ? 1 : -1; 
@@ -85,6 +88,8 @@ void move_monster(Dungeon *d, Monster *m) {
     bool moved = false;
 
     // Erratic behavior: 50% chance for random move
+    //bitwise operations should work identially gor uint8_t and int!
+    //plus we already explicitly cast to a uint8_t when assigning monster_bits
     if ((m->monster_bits & 0x8) && (rand() % 2 == 0)) {
         do { // Ensure we get a new position
             new_x = m->x + (rand() % 3 - 1);
@@ -120,7 +125,7 @@ void move_monster(Dungeon *d, Monster *m) {
                     }
                 }
             }
-        } else { // Dumb movement
+        } else { // Dumb, silly movement
             int dx = (target_x > m->x) ? 1 : (target_x < m->x) ? -1 : 0;
             int dy = (target_y > m->y) ? 1 : (target_y < m->y) ? -1 : 0;
             new_x = m->x + dx;
@@ -148,12 +153,12 @@ void move_monster(Dungeon *d, Monster *m) {
         }
 
         if (can_move) {
-            // Handle collisions
+            // handles collisions
             if (new_x == pc_x && new_y == pc_y) {
                 d->player.is_alive = false;
             }
 
-            // Monster vs monster collisions
+            // monster vs monster collisions
             for (int i = 0; i < d->num_monsters; i++) {
                 Monster *other = &d->monsters[i];
                 if (other != m && other->is_alive && other->x == new_x && other->y == new_y) {
@@ -162,7 +167,7 @@ void move_monster(Dungeon *d, Monster *m) {
                 }
             }
 
-            // Update position
+            // update position
             d->dungeon[m->y][m->x].value = m->prev_char;
             m->prev_char = target_cell->value;
             m->x = new_x;
@@ -172,7 +177,7 @@ void move_monster(Dungeon *d, Monster *m) {
         }
     }
 
-    // Update last known position
+    // update last known position
     if (moved && has_line_of_sight(d, m->x, m->y, pc_x, pc_y)) {
         m->last_seen_pc_x = pc_x;
         m->last_seen_pc_y = pc_y;

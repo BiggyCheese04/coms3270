@@ -1,9 +1,21 @@
-This implementation adds monsters and character movment. 
+This implementation adds monsters and character movement. To do this, we made the minHeap from our pathfinding code into a more generic minHeap for reuse with our player/monster move "Events". With our new ```--nummon <optional_monster_count>``` switch, we randomly place the number of monsters passed as an argument or a default of 10 monsters into our dungeon and assign them different traits, like intelligence, telepathy, etc.
 
-Currently, our '''--save''' and '''--load''' switches still specifically save and load dungeons that are named "dungeon".
+Our script then simply iterates through a main game loop using our minHeap to determine character moves, updating our game board, checking game status (if PC is alive or there are no monsters left) and then redrawing our board only when our PC makes a move.
 
 To run our script, run the "make" command to quickly compile our source code files. Then, execute with the following usage.
 Usage: 
 ```
 ./roguelike_game <optional_switch>
 ```
+
+We can test our monster output with 
+```
+./roguelike_game --nummon <optional_monster_count>
+```
+OR
+```
+./roguelike_game --load
+```
+which loads our dungeon and randomly places monsters. None of the monsters are actually saved or loaded; they are just randomly placed on the loaded map.
+
+Currently, our '''--save''' and '''--load''' switches still specifically save and load dungeons that are named "dungeon".
