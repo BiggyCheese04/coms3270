@@ -52,6 +52,7 @@ typedef struct {
     int y;
     int speed;
     bool is_alive;
+    //char prev_char;
 } Player;
 
 //Monster structure

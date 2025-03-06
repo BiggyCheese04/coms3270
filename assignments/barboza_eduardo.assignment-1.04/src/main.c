@@ -106,6 +106,9 @@ int main(int argc, char *argv[]) {
         check_game_status(&d);
         free(e);
     }
+
+    // print final state of dungeon
+    print_dungeon(&d);
         
     //free dynamically allocated memory to prevent memory leak
     destroy_min_heap(event_queue);

@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
+#include <stdbool.h>
 #include "dungeon.h"
 
 /**
@@ -183,7 +184,11 @@ void place_player(Dungeon *d) {
     if (d->current_room_count > 0) {
         d->player.x = d->rooms[0].x;
         d->player.y = d->rooms[0].y;
-        d->player.speed = PC_SPEED; // Set player speed
+        d->player.speed = PC_SPEED;
+        d->player.is_alive = true;
+        
+        // Initialize prev_char with current cell value before placing PC
+        //d->player.prev_char = d->dungeon[d->player.y][d->player.x].value;
         d->dungeon[d->player.y][d->player.x].value = '@';
     }
 }

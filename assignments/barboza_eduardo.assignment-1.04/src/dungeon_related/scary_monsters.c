@@ -193,28 +193,35 @@ void random_pc_movement(Dungeon *d) {
 
     if (new_x >= 0 && new_x < BOARD_WIDTH &&
         new_y >= 0 && new_y < BOARD_HEIGHT &&
-        d->dungeon[new_y][new_x].hardness != 255) {
+        d->dungeon[new_y][new_x].hardness == 0) {  // Only move in passable cells
 
-        // Convert any non-immutable cell to corridor
-        if (d->dungeon[new_y][new_x].hardness > 0) {
-            d->dungeon[new_y][new_x].hardness = 0;
-            d->dungeon[new_y][new_x].value = '#';
-        }
-
-        // Check for monster collisions
-        for (int i = 0; i < d->num_monsters; i++) {
-            Monster *m = &d->monsters[i];
-            if (m->is_alive && m->x == new_x && m->y == new_y) {
-                m->is_alive = false;
-                d->num_monsters--;
+        // Check if new position is in any room
+        bool in_room = false;
+        for(int i = 0; i < d->num_rooms; i++) {
+            Room *r = &d->rooms[i];
+            if(new_x >= r->x && new_x < r->x + r->width &&
+               new_y >= r->y && new_y < r->y + r->height) {
+                in_room = true;
+                break;
             }
         }
 
-        // Update PC position
-        d->dungeon[d->player.y][d->player.x].value = '.';
-        d->player.x = new_x;
-        d->player.y = new_y;
-        d->dungeon[new_y][new_x].value = '@';
+        if(in_room) {
+            // Check for monster collisions
+            for(int i = 0; i < d->num_monsters; i++) {
+                Monster *m = &d->monsters[i];
+                if(m->is_alive && m->x == new_x && m->y == new_y) {
+                    m->is_alive = false;
+                    d->num_monsters--;
+                }
+            }
+
+            // Update PC position (no prev_char needed)
+            d->dungeon[d->player.y][d->player.x].value = '.';  // Restore floor
+            d->player.x = new_x;
+            d->player.y = new_y;
+            d->dungeon[new_y][new_x].value = '@';
+        }
     }
 }
 
