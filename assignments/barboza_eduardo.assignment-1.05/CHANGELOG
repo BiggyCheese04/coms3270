@@ -1,0 +1,15 @@
+3/22/2025 5:03pm: Set up new user_interface_stuff directory and 3 new headers with their respective .c files: ui.h, input.h, and movement.h.
+          6:37pm: Implemented methods to initialize and draw game board in ui.c, and modified main.c to accomadate for these changes.
+          7:20pm: Implemented input.c to handle enums for different inputs to later integrate into movement-based methods. 
+        
+3/23/2025 1:40pm: implemented up, down, left, right, and diagonal movement for PC. Took a bit to debug since I needed to ensure I did not do any unecessary modifications to any cells my PC was previously standing on.
+         2:12pm: Implemented quit game functionality!
+         4:45pm: Partially implemented up and down stair functionality. There is a small bug of a duplicate, non-functional PC ('@') being placed in the top right of a room when generating the new dungeon. Will need to refactor generate_dungeon to include flag for placing player or not.
+         5:00pm: refactored generate_dungeon and its calls to include a flag for placing PC. 
+
+3/24/2025 8:46pm: Updated up and down stair functionality so that our PC is standing on the oposite type of stair when going to a new dungeon. Also added colors for our dungeon.
+         9:30pm: Began implementing monster list. Can properly display a list of our monsters. Need to debug to ensure no 'events' or 'moves' are performed by our PC or monsters while in our 'view monster list' mode. 
+         
+3/25/2025: 4:47pm: Fixed bug in main that was causing switching back and forth between our game view and monster list view to trigger moves/events. We now correctly perform no PC nor monster moves when switching to monster list view nor when scrolling in monster list view!
+         7:29pm: Fixed bug in main that was causing undefined key inputs to trigger monster movements. Now, only the 5, ., and space keys trigger our PC to "rest" for a turn. 
+         7:50pm: Added game over screens for victory and death conditions. 

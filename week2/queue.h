@@ -27,9 +27,9 @@ typedef struct queue_node {
 
 //typedef extant_type new_name;
 
-
 typedef struct queue {
-    queue_node *front, *back;
+    queue_node *front;
+    queue_node *back;
     int length;
 } queue;
 

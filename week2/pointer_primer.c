@@ -85,7 +85,8 @@ int main(int argc, char *argv[])
   *p = 5;
   printf("%d\n", *p);
 
-  free(p);
+  //free(p);    //freeeing p here causes the behavior for p to undefined later on,
+                //causing the error we mark on the following print statement.
   
   printf("%d\n", *p); //ERROR: The data ddressed by p no longer bolongs to
                       //this progra. Behavior is undefined.

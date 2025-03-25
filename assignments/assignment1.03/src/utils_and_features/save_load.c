@@ -169,7 +169,7 @@ int load_dungeon(Dungeon *d) {
     uint16_t num_rooms;
     fread(&num_rooms, sizeof(uint16_t), 1, file);
     num_rooms = be16toh(num_rooms);
-    d->num_rooms = num_rooms;
+    d->num_rooms = num_rooms;   //assign our dungeon's num_rooms to the num_rooms value we extracted
     //printf("Number of rooms: %d\n", d->num_rooms);
 
     // Allocate memory for rooms dynamically (unbounded)
