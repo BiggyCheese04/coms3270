@@ -1,0 +1,17 @@
+3/30/2025 4:03pm: Refactored dungeon.h to use Classes and inheritance. Created Character base class, as well as child Player and Monster classes that inherit from Character. Will need to refactor rest of code.
+         4:45pm: Updated Dungeon struct to now be a Dungeon class. Kept most of the other structs the same for simplicity and ease of testing. Will need to refactor rest of code now.
+         4:48pm: Updated Makefile to C++ and added clobber target for testing.
+         8:17pm: Finished porting code to C++. Our code now runs as normal. Will begin shifting to including new features for this assignment.
+
+3/31/2025 2:21pm: Updated input.h and input.cpp to account for new input keys for debug features.
+         2:45pm: Created globals.h and globals.cpp to store a few flags and x, y coords for our debug features that are shared between main.cpp and ui.cpp. We will be using these values when redrawing our dungeon.
+         3:55pm: Partially implemented fog of war. We can toggle our fog on/off, but need to implement the 'remembering' functionality for fog of war to properly work.
+         5:00pm: Fully implemented fog of war. Our PC now has a dungeon board that it 'sees', and we can toggle fog on/off. 
+
+4/1/2025 8:46pm: Implemented a 'teleport mode' that allows us to move a '*' cursor/pointer around our dungeon. Need to debug random teleportation. 
+         9:00pm: Fixed random teleportation to teleport ANYWHERE on the board. Prevents moving if teleported into immutable rock. 
+         9:10pm: Minor UI changes, like adding usage for our debug features.
+
+4/2/2025 3:50pm: Fixed minor bug where monsters in our 5x5 visible area but outside our 3x3 'illuminated' area were being rendered as spaces instead of the character underneath the monster.
+        4:10pm: Teleporting on top of a monster now kills the monster we teleport onto. Also fixed very minor visual bug of rendering a '#' when exiting (when possible, i.e. being right next to a floor or corridor) rock. Now correctly renders ' '.
+        

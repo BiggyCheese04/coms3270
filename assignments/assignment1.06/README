@@ -1,0 +1,28 @@
+This version of the dungeon game ports all of our existing code from C to C++, making use of inheritance for our important dungeon structs that have been converted into classes. This version also updates the UI and game to include a fog of war around our PC that limits our visibility to only a small area. Also added debug features like toggling fog of war on/off, as well as a 'teleport' feature that allows users to teleport anywhere on the board. 
+
+When we run our game(see below usage), we can control our PC uisng VIM style keybinds, as well as toggle a monster list with the 'm' key, or quit our game with 'Q'. 
+
+**Fog of war toggle:**
+We can toggle fog of war on/off with the 'f' key, allowing us to view our entire dungeon or just the visible area within our fog of war.
+
+
+**Teleportation:**
+We and we can enter teleport mode with the 'g' key, and then press 'g' again to **g**oto a specific location, or press 'r' for a **r**andom location. Teleporting on top of a monster properly kills the monster we teleport on top of.
+
+To run our script, run the ```make``` command to quickly compile our source code files. Then, execute with the following usage.
+Usage: 
+```
+./roguelike_game <optional_switches>
+```
+
+We can test our monster output with 
+```
+./roguelike_game --nummon <optional_monster_count>
+```
+OR:
+```
+./roguelike_game --load <optional_nummon_switch>
+```
+which loads our dungeon and randomly places monsters. None of the monsters are actually saved or loaded; they are just randomly placed on the loaded map.
+
+Currently, our ```--save``` and ```--load``` switches still specifically save and load dungeons that are named "dungeon".
