@@ -2,6 +2,7 @@
 #include <cstdio>
 #include <cstdlib>
 
+// Create a new min-heap with a given capacity
 MinHeap* create_min_heap(int capacity, CompareFunc compare) {
     MinHeap *heap = (MinHeap*)malloc(sizeof(MinHeap));
     heap->nodes = (void**)malloc(capacity * sizeof(void*));
@@ -11,12 +12,14 @@ MinHeap* create_min_heap(int capacity, CompareFunc compare) {
     return heap;
 }
 
+// Swap method for our min-heap
 void swap(MinHeap *heap, int i, int j) {
     void *temp = heap->nodes[i];
     heap->nodes[i] = heap->nodes[j];
     heap->nodes[j] = temp;
 }
 
+// Heapify up to maintain the min-heap property
 void heapify_up(MinHeap *heap, int index) {
     while (index > 0) {
         int parent = (index - 1) / 2;
@@ -29,6 +32,7 @@ void heapify_up(MinHeap *heap, int index) {
     }
 }
 
+// Heapify down to maintain the min-heap property
 void heapify_down(MinHeap *heap, int index) {
     int left, right, smallest;
     while (1) {
@@ -48,6 +52,7 @@ void heapify_down(MinHeap *heap, int index) {
     }
 }
 
+// Insert a new node into min-heap
 void insert(MinHeap *heap, void *data) {
     if (heap->size >= heap->capacity) {
         fprintf(stderr, "Heap is full\n");
@@ -58,6 +63,7 @@ void insert(MinHeap *heap, void *data) {
     heap->size++;
 }
 
+// Yoink the node with the smallest distance from our min-heap
 void* extract_min(MinHeap *heap) {
     if (heap->size == 0) return nullptr;
     void *min_node = heap->nodes[0];
@@ -66,10 +72,12 @@ void* extract_min(MinHeap *heap) {
     return min_node;
 }
 
+// Check if the min-heap is empty
 int is_empty(MinHeap *heap) {
     return heap->size == 0;
 }
 
+// Free dynamically allocated memory to prevent memory leak
 void destroy_min_heap(MinHeap *heap) {
     free(heap->nodes);
     free(heap);

@@ -5,6 +5,14 @@
 #include <endian.h>
 #include "../dungeon_related/dungeon.h"
 
+/*
+* This file handles the saving and loading of our dungeon. 
+* We read a binary file when loading, and write a binary file when saving.
+*/
+
+
+// our silly method for retriving the save path
+// we use getenv to get the home directory of the user
 char* get_save_path() {
     char *home_dir = getenv("HOME");
     if (!home_dir) {
@@ -21,6 +29,7 @@ char* get_save_path() {
     return path;
 }
 
+//save the current dungeon to a file
 int save_dungeon(Dungeon *d) {
     char *path = get_save_path();
     if (!path) return -1;
@@ -30,22 +39,35 @@ int save_dungeon(Dungeon *d) {
         free(path);
         return -1;
     }
+    //write file marker (12 bytes)
     fwrite(FILE_MARKER, sizeof(char), 12, file);
+
+    //write version (big-endian, 4 bytes)
     uint32_t version = htobe32(VERSION);
     fwrite(&version, sizeof(uint32_t), 1, file);
+
+    //write placeholder for file size (4 bytes)
     uint32_t file_size = 0;
     long file_size_pos = ftell(file);
     fwrite(&file_size, sizeof(uint32_t), 1, file);
+
+    //write player position (2 bytes)
     uint8_t player_pos[2] = { (uint8_t)d->player.x, (uint8_t)d->player.y };
     fwrite(player_pos, sizeof(uint8_t), 2, file);
+
+    //write dungon hardness (BOARD_WIDTH * BOARD_HEIGHT bytes)
     for (int i = 0; i < BOARD_HEIGHT; i++) {
         for (int j = 0; j < BOARD_WIDTH; j++) {
             uint8_t hardness = (uint8_t)d->dungeon[i][j].hardness;
             fwrite(&hardness, sizeof(uint8_t), 1, file);
         }
     }
+
+    // write number of rooms (2 bytes, big-endian)
     uint16_t num_rooms = htobe16((uint16_t)d->num_rooms);
     fwrite(&num_rooms, sizeof(uint16_t), 1, file);
+
+    // write room data (4 bytes per room: x, y, width, height)
     for (int r = 0; r < d->num_rooms; r++) {
         uint8_t room_data[4] = {
             (uint8_t)d->rooms[r].x,
@@ -55,18 +77,28 @@ int save_dungeon(Dungeon *d) {
         };
         fwrite(room_data, sizeof(uint8_t), 4, file);
     }
+
+    // write number of up stairs (2 bytes, big-endian)
     uint16_t num_up_stairs = htobe16((uint16_t)d->num_up_stairs);
     fwrite(&num_up_stairs, sizeof(uint16_t), 1, file);
+
+    // write up stair data (2 bytes per stair: x, y)
     for (int i = 0; i < d->num_up_stairs; i++) {
         uint8_t up_stair_data[2] = { (uint8_t)d->up_stairs[i].x, (uint8_t)d->up_stairs[i].y };
         fwrite(up_stair_data, sizeof(uint8_t), 2, file);
     }
+
+    // write number of down stairs (2 bytes, big-endian)
     uint16_t num_down_stairs = htobe16((uint16_t)d->num_down_stairs);
     fwrite(&num_down_stairs, sizeof(uint16_t), 1, file);
+
+    // write down stair data (2 bytes per stair: x, y)
     for (int i = 0; i < d->num_down_stairs; i++) {
         uint8_t down_stair_data[2] = { (uint8_t)d->down_stairs[i].x, (uint8_t)d->down_stairs[i].y };
         fwrite(down_stair_data, sizeof(uint8_t), 2, file);
     }
+
+    //update the file size (calculate bytes written after the placeholder)
     long end_pos = ftell(file);
     file_size = htobe32((uint32_t)(end_pos - file_size_pos - sizeof(uint32_t)));
     fseek(file, file_size_pos, SEEK_SET);
@@ -76,16 +108,20 @@ int save_dungeon(Dungeon *d) {
     return 0;
 }
 
+// Load the dungeon from a file
 int load_dungeon(Dungeon *d) {
     char *path = get_save_path();
     if (!path) return -1;
     printf("Loading dungeon from %s\n", path);
     printf(".....\n");
+
     FILE *file = fopen(path, "rb");
     if (!file) {
         free(path);
         return -1;
     }
+
+    // Read file marker (12 bytes)
     char file_marker[13];
     fread(file_marker, sizeof(char), 12, file);
     file_marker[12] = '\0';
@@ -94,6 +130,8 @@ int load_dungeon(Dungeon *d) {
         free(path);
         return -1;
     }
+
+    // Read version (4 bytes, big-endian)
     uint32_t version;
     fread(&version, sizeof(uint32_t), 1, file);
     version = be32toh(version);
@@ -102,25 +140,37 @@ int load_dungeon(Dungeon *d) {
         free(path);
         return -1;
     }
+
+    // Read file size (4 bytes, big-endian)
     uint32_t file_size;
     fread(&file_size, sizeof(uint32_t), 1, file);
     file_size = be32toh(file_size);
+
+    //read player position (2 bytes)
     uint8_t player_pos[2];
     fread(player_pos, sizeof(uint8_t), 2, file);
     d->player.x = player_pos[0];
     d->player.y = player_pos[1];
+
+    //read dungeon hardness
     for (int i = 0; i < BOARD_HEIGHT; i++) {
         for (int j = 0; j < BOARD_WIDTH; j++) {
             uint8_t hardness;
             fread(&hardness, sizeof(uint8_t), 1, file);
             d->dungeon[i][j].hardness = hardness;
-            d->dungeon[i][j].value = ' ';
+            d->dungeon[i][j].value = ' ';   //initialize value to space
         }
     }
+
+    //read number of rooms (2 bytes, big-endian)
     uint16_t num_rooms;
     fread(&num_rooms, sizeof(uint16_t), 1, file);
     num_rooms = be16toh(num_rooms);
     d->num_rooms = num_rooms;
+    //printf("Number of rooms: %d\n", d->num_rooms);
+
+
+    //allocate memory for rooms dynamically
     d->rooms = (Room*)malloc(d->num_rooms * sizeof(Room));
     if (!d->rooms) {
         perror("Failed to allocate memory for rooms (load)");
@@ -128,6 +178,7 @@ int load_dungeon(Dungeon *d) {
         free(path);
         return -1;
     }
+    // read room data and carve rooms into dungoen grid
     for (int r = 0; r < d->num_rooms; r++) {
         uint8_t room_data[4];
         fread(room_data, sizeof(uint8_t), 4, file);
@@ -143,10 +194,14 @@ int load_dungeon(Dungeon *d) {
         }
     }
     d->current_room_count = d->num_rooms;
+
+    // Read number of upward staircases (2 bytes, big-endian)
     uint16_t num_up_stairs;
     fread(&num_up_stairs, sizeof(uint16_t), 1, file);
     num_up_stairs = be16toh(num_up_stairs);
     d->num_up_stairs = num_up_stairs;
+
+    //allocate memory for up stairs
     d->up_stairs = (Stair*)malloc(d->num_up_stairs * sizeof(Stair));
     if (!d->up_stairs) {
         perror("Failed to allocate memory for up stairs (load)");
@@ -162,10 +217,14 @@ int load_dungeon(Dungeon *d) {
         d->up_stairs[i].type = '<';
         d->dungeon[d->up_stairs[i].y][d->up_stairs[i].x].value = '<';
     }
+
+    // Read number of downward staircases (2 bytes, big-endian)
     uint16_t num_down_stairs;
     fread(&num_down_stairs, sizeof(uint16_t), 1, file);
     num_down_stairs = be16toh(num_down_stairs);
     d->num_down_stairs = num_down_stairs;
+
+    // allocate memory for down stairs
     d->down_stairs = (Stair*)malloc(d->num_down_stairs * sizeof(Stair));
     if (!d->down_stairs) {
         perror("Failed to allocate memory for down stairs (load)");
@@ -173,6 +232,7 @@ int load_dungeon(Dungeon *d) {
         free(path);
         return -1;
     }
+
     for (int i = 0; i < d->num_down_stairs; i++) {
         uint8_t stair_data[2];
         fread(stair_data, sizeof(uint8_t), 2, file);
@@ -181,13 +241,18 @@ int load_dungeon(Dungeon *d) {
         d->down_stairs[i].type = '>';
         d->dungeon[d->down_stairs[i].y][d->down_stairs[i].x].value = '>';
     }
+
+    //mark remaining corridors (cells with hardness 0 and no assigned symbol)
     for (int i = 0; i < BOARD_HEIGHT; i++) {
         for (int j = 0; j < BOARD_WIDTH; j++) {
             if (d->dungeon[i][j].hardness == 0 && d->dungeon[i][j].value == ' ')
                 d->dungeon[i][j].value = '#';
         }
     }
+
+    // Place the player in the loaded dungeon
     d->dungeon[d->player.y][d->player.x].value = '@';
+    
     fclose(file);
     free(path);
     return 0;

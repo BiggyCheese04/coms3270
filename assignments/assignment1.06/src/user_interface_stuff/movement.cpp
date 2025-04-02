@@ -12,16 +12,36 @@ void move_pc(Dungeon *d, int dx, int dy) {
         return;
     
     Cell *target = &d->dungeon[new_y][new_x];
+
+    // Only move if the target cell is passable.
     if (target->hardness == 0) {
+         // Use collision helper to resolve any monster collisions at the new cell.
+        // Passing NULL as the exclude parameter ensures all monsters at (new_x, new_y) are processed.
         check_and_resolve_collision(d, new_x, new_y, nullptr);
+
+        //restore the player's current cell to the correct underlying terrain
         d->dungeon[d->player.y][d->player.x].value = resolve_terrain(d, d->player.x, d->player.y, d->player.prev_char);
+        
+        //update the player's position
         d->player.x = new_x;
         d->player.y = new_y;
+
+        // Save the target cell's current character before moving in.
         d->player.prev_char = target->value;
+
+        // Place the PC's symbol.
         d->dungeon[new_y][new_x].value = '@';
     }
 }
 
+/*
+HANDLE GOING UP AND DOWN STAIRS.
+If PC is on a stair, generate a new dungeon
+and place the PC on the OPPOSITE stair type.
+
+Currently, traveling to a new dungeon may still result in 
+instant death if you're unlucky lmao.
+*/
 void handle_stairs(Dungeon *d, int direction) {
     char current_tile = d->player.prev_char;
     char target_stair = (direction == 1) ? '<' : '>';
