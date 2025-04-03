@@ -51,7 +51,16 @@ void handle_stairs(Dungeon *d, int direction) {
         destroy_dungeon(d);
         generate_dungeon(d, false);
         d->level += direction;
+
+        //reset PC memory for new level
+        for (int y = 0; y < BOARD_HEIGHT; ++y) {
+            for (int x = 0; x < BOARD_WIDTH; ++x) {
+                d->player.memory[y][x] = ' '; // Clear memory
+            }
+        }
         
+
+        // Ensure the player is placed on the opposite stair type
         char opposite_stair = (target_stair == '<') ? '>' : '<';
         Stair *stairs = (opposite_stair == '<') ? d->up_stairs : d->down_stairs;
         int num_stairs = (opposite_stair == '<') ? d->num_up_stairs : d->num_down_stairs;

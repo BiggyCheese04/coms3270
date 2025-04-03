@@ -86,8 +86,8 @@ void draw_game(Dungeon *d, bool show_monster_list, int offset) {
                     }
 
                 } else {
-                    // Outside the 5x5 window, display blank.
-                    cell = ' ';
+                    // Outside the 5x5 window
+                    cell = d->player.memory[y][x]; // Use memory value for fogged cells
                 }
             } else {
                 // Fog-free mode: display the entire dungeon.

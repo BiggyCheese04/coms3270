@@ -146,7 +146,14 @@ int main(int argc, char *argv[]) {
                     teleport_target_y = d.player.y;
                 } else {
                     //Confirm teleport: move PC to target
-                    d.dungeon[d.player.y][d.player.x].value = d.player.prev_char; // Clear old position
+                    int old_x = d.player.x;
+                    int old_y = d.player.y;
+                    char old_prev = d.player.prev_char; // Save the previous character at the old position
+
+                    d.dungeon[old_y][old_x].value = old_prev; // Clear old position in dungeon                    
+                    d.player.memory[old_y][old_x] = old_prev; // Clear memory for old position
+                    
+                    // Clear old position
                     d.player.x = teleport_target_x;
                     d.player.y = teleport_target_y;
 

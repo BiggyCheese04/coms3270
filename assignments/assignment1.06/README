@@ -3,7 +3,7 @@ This version of the dungeon game ports all of our existing code from C to C++, m
 When we run our game(see below usage), we can control our PC uisng VIM style keybinds, as well as toggle a monster list with the 'm' key, or quit our game with 'Q'. 
 
 **Fog of war toggle:**
-We can toggle fog of war on/off with the 'f' key, allowing us to view our entire dungeon or just the visible area within our fog of war.
+We can toggle fog of war on/off with the 'f' key, allowing us to view our entire dungeon or just our explored and visible area.
 
 
 **Teleportation:**
