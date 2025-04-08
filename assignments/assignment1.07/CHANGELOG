@@ -1,0 +1,7 @@
+4/7/2025 2:03pm: Created a new "parsing" directory to store file relating to our parsing scripts. Outlined methods for monster parsing in monster_parsing.h.
+         2:15pm: Updated main.cpp to include two new switches for handling monster and item parsing. These switches simply call our parsing scripts to parse our .txt files and exit without ever entering our game. Also updated MAKEFILE.
+         4:35pm: Implemented monster_parsing.h. We now print all of the required content onto our terminal. Need to clean up text formatting.
+         4:50pm: Cleaned up output formatting of our parsed monster_desc file. 
+         5:20pm: Began implemented item parsing. Outlined similar methods to our monster parsing in item_parsing.h. Also moved our dice structure to a separate dice.h file since it is common in both monster and item parsing. 
+         7:00pm: Implemented working item_parsing.cpp. Used a similar approach to monster_parsing.cpp, which made implementing item parsing go very smoothly. MAKEFILE also updated.
+         7:17pm: Cleaned up item parsing output. 
