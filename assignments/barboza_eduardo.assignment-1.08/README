@@ -1,0 +1,27 @@
+This version of the dungeon game simply adds monster and item parsing. We added two script files (along with their headers for defining monster and item description structures, and a dice structure), monster_parsing.cpp and item_parsing.cpp, that handle the parsing and printing of our monster_desc.txt and object_desc.txt files in our .rlg327 directory. 
+
+Each of our parsing scripts is similar and essentially parses line by line with a main while loop, checking for certain keywords and parsing contents relating to those keywords.
+
+To use this new functionality, we added two switches: 
+
+```--parse_monsters``` 
+
+and 
+
+```--parse_items```, which parses the respective monster or item file, prints the parsed contents onto the terminal, and exits without ever entering our game. 
+
+
+To run our script, run the ```make``` command to quickly compile our source code files. Then, execute with the following usage.
+Usage: 
+```
+./roguelike_game <optional_switches>
+```
+
+We can parse our monsters with:
+```
+./roguelike_game --parse_monsters
+```
+and parse our items with:
+```
+./roguelike_game --parse_items
+```
