@@ -1,0 +1,24 @@
+This version of the dungeon game adds equipment, item interaction, and combat to our game. Now, instead of the PC or NPCs instantly killing a character by "stomping" on them, combat is based on hp and damage. We can now also interact with items and gain stat bonuses, like damage or speed, from equiping them. Our implementation uses the ```','``` key as our item pickup command when standing on top of an item. When using commands like "wear", "take off item", "drop item", "expunge", etc., we prompt the user for an inventory slot along with key bindings. Our UI has also been updated to include some of our commands and player info ^w^.
+
+We also add a "Look at monster" function that allows us to view details for a monster and works similarly to our teleport feature. Our game win condition has also been updated to be based on slaying our "BOSS" monster (we can test this with our exploit of teleporting on top of the BOSS monster to instakill it since my "teleport" feature still instakills monsters for the sake of testing and funsies). 
+
+To run our script, run the ```make``` command to quickly compile our source code files. Then, execute with the following usage.
+
+Usage: 
+```
+./roguelike_game <optional_switches>
+```
+
+Where we have the following switches:
+
+```--nummon <monster_count>``` (specify monster count)
+
+```--parse_monsters``` (for testing monster parsing)
+
+```---parse_items```    (for testing item parsing)
+
+```--load``` and ```--save```   (for loading and saving)
+
+Then, go ahead and play!
+
+Freaky

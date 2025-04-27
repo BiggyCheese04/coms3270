@@ -1,0 +1,11 @@
+4/21/2025 3:07pm: Updated our input.h and input.cpp files to account for new inputs for our features. Defined some enums for equipment slots in equipment.h and equipment.cpp.
+          3:50pm: Outlined inventory.h and inventory.cpp; two files which will be handling operations relating to, you guessed it, our inventory! Updated our Instance class fields and our generateInstance methods for both items and monsters. 
+          4:20pm: Updated UI for our "look at monster" mode. Fairly simple to implement as it is similar to our teleport mode. Need to hammer out some of the logic.
+          4:47pm: Working version of our "look at monster" mode! Fixed some previous bugs and now displays full info for a selected monster in a new view! Also handles attempting to target a non-monster cell, although the UI for this negative case is not pretty; will come back to this!
+          6:25pm: Working version of item pickup, wear, expunge, drop, and list equipment and items! Can now at least interact with items and see info on items we picked up in our inventory. Will need to add to our UI to display PC stats, and finish implementing "take off item".
+
+4/22/2025 4:25pm: Added item inspection, take off item, and fixed some other bugs. Also added player stats to our UI; our equiped items properly effect our stats! Taking off or wearing, and dropping or expunging an item are properly handled for our inventory.
+         5:48pm: Updated game win condition; added boss_defeated() helper method in our main.cpp. We now use this methodin our main game loop conditiion insead of counting alive monsters. Our game ends in a win/lose as expected! Now, need to implement combat!
+
+4/23/2025 3:28pm: Implemented PC-to-NPC attacks in combat.h and combat.cpp! We now attack monsters in multiple moves using our damage and hp fields! Need to debug and implement proper Monster-To-Monster collisions/displacement to prevent monster from killing each other. We did, however, leave in the feature of instantly killing a monster when teleporting on top of a monster as this is intended as an "exploit" and aids in testing.
+          4:02pm: Implemented NPC-NPC collison handling! Our monsters do not attack each other and no longer kill each other! Also handled monster displacement!
