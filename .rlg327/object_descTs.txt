@@ -1,0 +1,48 @@
+RLG327 OBJECT DESCRIPTION 1
+
+BEGIN OBJECT
+NAME a NERF(R) dagger
+TYPE WEAPON
+COLOR MAGENTA
+WEIGHT 1+0d1
+HIT 0+0d1
+DAM 0+0d1
+ATTR 0+0d1
+VAL 9+1d6
+DODGE 10+0d1
+DEF 0+0d1
+SPEED 0+0d1
+DESC
+This is a totally wicked looking dagger.  It's got awesome barbs on the back
+of the blade, a compass on the hilt, and myriad other embellishments that
+serve no functional purpose.  You could totally be a deadly assassin with a
+sweet blade like this.  Since it's so light, it won't encumber you.  It's
+made out of polyurethane foam.
+.
+RRTY 90
+ART FALSE
+END
+
+
+BEGIN OBJECT
+NAME a prom dress
+HIT 0+2d3
+DAM 0+2d3
+DODGE 0+0d1
+SPEED -5+0d1
+ATTR 0+0d1
+VAL 449+0d1
+DEF 0+0d1
+DESC
+This dress is totes fab! It's off-the-shoulder with an A-line waste, sequins,
+and lavender chiffon.  It fits tight to mid-calf and you totally can't take
+full steps in it, but, like, who cares?  You'll be the hit of the party as
+long as Shirley doesn't show up wearing the same thing again.
+.
+TYPE ARMOR
+COLOR RED
+WEIGHT 0+2d2
+RRTY 70
+ART TRUE
+END
+
