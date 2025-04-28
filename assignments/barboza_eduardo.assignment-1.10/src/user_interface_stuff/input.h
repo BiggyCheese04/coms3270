@@ -23,6 +23,7 @@ typedef enum {
     LIST_EQUIPMENT, //list PC equipment.
     INSPECT_ITEM,   //prompts for equipment slot. Display item DESCRIPTION
     LOOK_AT_MONSTER,    //display monster description. Targetting mode similar to TELEPORT. selects a monster to look at with 't'; aborts with 'ESC'.
+    RANGED_ATTACK,
     PICKUP_ITEM,  //pick up item at current location
     NO_ACTION
 } Action;

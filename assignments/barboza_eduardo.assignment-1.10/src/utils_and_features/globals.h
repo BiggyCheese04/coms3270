@@ -9,9 +9,14 @@ extern bool teleport_mode;
 extern int teleport_target_x;
 extern int teleport_target_y;
 
-//target
+//look at monster mode
 extern bool in_look_at_monster_mode;
 extern int monster_target_x;
 extern int monster_target_y;
+
+//ranged attack mode
+extern bool in_ranged_mode;
+extern int ranged_target_x;
+extern int ranged_target_y;
 
 #endif // GLOBALS_H

@@ -52,6 +52,8 @@ Action handle_input(int ch) {
             return LOOK_AT_MONSTER; //targetting mode similar to TELEPORT. selects a monster to look at.
         case ',':
             return PICKUP_ITEM; //pick up item at current location
+        case 'a':
+            return RANGED_ATTACK; //ranged attack
         default:
             return NO_ACTION;
     }

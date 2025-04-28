@@ -588,6 +588,89 @@ int main(int argc, char *argv[])
             }
 
             /*
+            IN RANGED ATTACK MODE
+            */
+            if (in_ranged_mode) {
+                //draw_game(&d, false, 0);
+
+                if (ch == 27) { // ESC key
+                    in_ranged_mode = false;
+                    flushinp(); // Clear input buffer to avoid any leftover input
+                    insert(event_queue, e); // Reinsert the player event to keep it active
+                    continue;
+                }
+
+                if (ch == 10) { // Enter key
+                    pc_ranged_attack(&d, ranged_target_x, ranged_target_y); 
+                    in_ranged_mode = false; // Exit ranged mode
+                    break;
+                }
+                
+                // Handle ranged attack target selection
+                switch (action) {
+                    case MOVE_NW:
+                        if (ranged_target_x > 0 && ranged_target_y > 0) {
+                            ranged_target_x--;
+                            ranged_target_y--;
+                        }
+                        break;
+                    case MOVE_N:
+                        if (ranged_target_y > 0) {
+                            ranged_target_y--;
+                        }
+                        break;
+                    case MOVE_NE:
+                        if (ranged_target_x < BOARD_WIDTH - 1 && ranged_target_y > 0) {
+                            ranged_target_x++;
+                            ranged_target_y--;
+                        }
+                        break;
+                    case MOVE_W:
+                        if (ranged_target_x > 0) {
+                            ranged_target_x--;
+                        }
+                        break;
+                    case MOVE_E:
+                        if (ranged_target_x < BOARD_WIDTH - 1) {
+                            ranged_target_x++;
+                        }
+                        break;
+                    case MOVE_SW:
+                        if (ranged_target_x > 0 && ranged_target_y < BOARD_HEIGHT - 1) {
+                            ranged_target_x--;
+                            ranged_target_y++;
+                        }
+                        break;
+                    case MOVE_S:
+                        if (ranged_target_y < BOARD_HEIGHT - 1) {
+                            ranged_target_y++;
+                        }
+                        break;
+                    case MOVE_SE:
+                        if (ranged_target_x < BOARD_WIDTH - 1 && ranged_target_y < BOARD_HEIGHT - 1) {
+                            ranged_target_x++;
+                            ranged_target_y++;
+                        }
+                        break;
+                    default:
+                        break;
+                }
+            }
+
+
+            /*
+            TOGGLE RANGED MODE
+            */
+            if (action == RANGED_ATTACK) {
+                in_ranged_mode = true;
+                ranged_target_x = d.player.x;
+                ranged_target_y = d.player.y;
+                flushinp(); // Clear input buffer to avoid any leftover input
+                insert(event_queue, e); // Reinsert the player event to keep it active
+                continue;
+            }
+
+            /*
             ENTER LOOK AT MONSTER MODE
             */
             if (action == LOOK_AT_MONSTER)

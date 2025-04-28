@@ -12,3 +12,8 @@ int teleport_target_y = 0;
 bool in_look_at_monster_mode = false; // Flag to indicate if the player is in look-at-monster mode
 int monster_target_x = 0; // X coordinate of the monster being looked at
 int monster_target_y = 0; // Y coordinate of the monster being looked at
+
+//init ranged attack mode OFF
+bool in_ranged_mode = false;
+int ranged_target_x = 0; // X coordinate of the target for ranged attack
+int ranged_target_y = 0; // Y coordinate of the target for ranged attack

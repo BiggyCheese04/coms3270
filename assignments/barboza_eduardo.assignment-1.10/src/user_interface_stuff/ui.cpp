@@ -225,14 +225,23 @@ void draw_game(Dungeon *d, bool show_monster_list, int offset) {
         attroff(COLOR_PAIR(3) | A_BOLD);
     }
 
+    extern bool in_ranged_mode;
+    extern int ranged_target_x;
+    extern int ranged_target_y;
+    if (in_ranged_mode) {
+        attron(COLOR_PAIR(4) | A_BOLD); // color is blue
+        mvaddch(ranged_target_y + 1, ranged_target_x + 1, '*');
+        attroff(COLOR_PAIR(4) | A_BOLD);
+    }
+
     if (show_monster_list)
     {
         draw_monster_list(d, offset);
     }
-    else
-    {
+    else {  //STATUS AND CONTROLS
         mvprintw(24, 0, "w: wear item | t: take off item | i: inventory | e: equipment | m: monster list");
         //mvprintw(25, 0, "I: inspect item | L: Look at monster");
+        
         if (fog_free_mode)
         {
             mvprintw(25, 0, "I: inspect item | L: Look at monster | Fog OFF (f to toggle)");
@@ -241,6 +250,8 @@ void draw_game(Dungeon *d, bool show_monster_list, int offset) {
         {
             mvprintw(25, 0, "I: inspect item | L: Look at monster | Fog ON (f to toggle)");
         }
+        
+        //teleport status
         if (teleport_mode)
         {
             mvprintw(26, 0, "Teleport mode active (use movement keys, g to confirm, r for random)");
@@ -249,10 +260,14 @@ void draw_game(Dungeon *d, bool show_monster_list, int offset) {
         {
             mvprintw(26, 0, "Press 'g' to enter teleport mode!");
         }
+
+        //look at monster status
         if (in_look_at_monster_mode) 
         {
             mvprintw(27, 0, "Look at monster mode active! Confirm inspection with 't' (ESC to exit)");
         }
+
+
     }
     refresh();
 }
