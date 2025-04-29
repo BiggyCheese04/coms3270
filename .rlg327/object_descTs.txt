@@ -46,3 +46,42 @@ RRTY 70
 ART TRUE
 END
 
+BEGIN OBJECT
+NAME a sturdy longbow
+TYPE RANGED
+COLOR GREEN
+WEIGHT 5+0d1
+HIT 0+0d1
+DAM 0+1d8
+ATTR 0+0d1
+VAL 60+1d12
+DODGE 0+0d1
+DEF 0+0d1
+SPEED 0+0d1
+DESC
+A finely crafted yew longbow, strung with sinew, capable of sending arrows flying true at distant targets.
+.
+RRTY 25
+ART FALSE
+END
+
+BEGIN OBJECT
+NAME a leather sling
+TYPE RANGED
+COLOR YELLOW
+WEIGHT 2+0d1
+HIT 0+1d3
+DAM 0+1d6
+ATTR 0+0d1
+VAL 20+1d4
+DODGE 0+0d1
+DEF 0+0d1
+SPEED 0+0d1
+DESC
+A simple sling made of braided leather, used to hurl stones with surprising force over moderate distances.
+.
+RRTY 40
+ART FALSE
+END
+
+

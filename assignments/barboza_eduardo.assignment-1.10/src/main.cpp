@@ -19,15 +19,17 @@
 /*
 HELPER METHOD TO CHECK IF BOSS IS DEFEATED
 */
-static bool boss_defeated(Dungeon *d) {
-    for (int i = 0; i < d->num_monsters; i++) {
-      if (d->monsters[i].boss) {
-        return !d->monsters[i].is_alive;
-      }
+static bool boss_defeated(Dungeon *d)
+{
+    for (int i = 0; i < d->num_monsters; i++)
+    {
+        if (d->monsters[i].boss)
+        {
+            return !d->monsters[i].is_alive;
+        }
     }
     return false;
 }
-  
 
 /**
  * Main entry point for our game.
@@ -142,7 +144,7 @@ int main(int argc, char *argv[])
     place_monsters(&d, num_monsters);
     place_items(&d, 10);
 
-    //run pathfinding methods
+    // run pathfinding methods
     run_pathfinding_methods(&d);
 
     // Initialize event queue.
@@ -222,12 +224,13 @@ int main(int argc, char *argv[])
             /*
             INVENTORY LISTING AND PICKUP
             */
-            if (action == PICKUP_ITEM) {
-                pickup_items(&d); // Pick up items at the player's current location
+            if (action == PICKUP_ITEM)
+            {
+                pickup_items(&d);       // Pick up items at the player's current location
                 insert(event_queue, e); // Reinsert the player event to keep it active
                 continue;
             }
-           
+
             /*
             LIST INVENTORY
             */
@@ -237,7 +240,7 @@ int main(int argc, char *argv[])
                 insert(event_queue, e); // Reinsert the player event to keep it active
                 continue;
             }
-            
+
             /*
             LIST EQUIPMENT
             */
@@ -253,7 +256,7 @@ int main(int argc, char *argv[])
             */
             if (action == WEAR_ITEM)
             {
-                wear_item(&d); // Wear an item from the inventory
+                wear_item(&d);          // Wear an item from the inventory
                 insert(event_queue, e); // Reinsert the player event to keep it active
                 continue;
             }
@@ -263,7 +266,7 @@ int main(int argc, char *argv[])
             */
             if (action == DROP_ITEM)
             {
-                drop_item(&d); // Drop an item from the inventory
+                drop_item(&d);          // Drop an item from the inventory
                 insert(event_queue, e); // Reinsert the player event to keep it active
                 continue;
             }
@@ -273,7 +276,7 @@ int main(int argc, char *argv[])
             */
             if (action == EXPUNGE_ITEM)
             {
-                expunge_item(&d); // Expunge an item from the inventory
+                expunge_item(&d);       // Expunge an item from the inventory
                 insert(event_queue, e); // Reinsert the player event to keep it active
                 continue;
             }
@@ -283,7 +286,7 @@ int main(int argc, char *argv[])
             */
             if (action == INSPECT_ITEM)
             {
-                inspect_item(&d); // Inspect an item in the inventory
+                inspect_item(&d);       // Inspect an item in the inventory
                 insert(event_queue, e); // Reinsert the player event to keep it active
                 continue;
             }
@@ -460,7 +463,7 @@ int main(int argc, char *argv[])
                 if (ch == 27)
                 {
                     in_look_at_monster_mode = false;
-                    flushinp(); // Clear input buffer to avoid any leftover input
+                    flushinp();             // Clear input buffer to avoid any leftover input
                     insert(event_queue, e); // Reinsert the player event to keep it active
                     continue;
                 }
@@ -468,24 +471,30 @@ int main(int argc, char *argv[])
                 /*
                 't' KEY; LOOK AT MONSTER
                 */
-                if (action == TAKE_OFF_ITEM) {
+                if (action == TAKE_OFF_ITEM)
+                {
 
                     Monster *m = nullptr;
-                    
-                    for (int i = 0; i < d.num_monsters; i++) {
+
+                    for (int i = 0; i < d.num_monsters; i++)
+                    {
                         Monster &candidate = d.monsters[i];
                         if (candidate.is_alive &&
-                            candidate.x == monster_target_x && 
-                            candidate.y == monster_target_y) {
+                            candidate.x == monster_target_x &&
+                            candidate.y == monster_target_y)
+                        {
 
                             m = &candidate;
                             break;
                         }
                     }
 
-                    if (m) {
+                    if (m)
+                    {
                         draw_monster_info(m);
-                    } else {    //TODO: make UI prettier :3
+                    }
+                    else
+                    { // TODO: make UI prettier :3
                         clear();
                         mvprintw(0, 0, "No monster found at (%d, %d)\n", monster_target_x, monster_target_y);
                         mvprintw(1, 0, "Press any key to continue...");
@@ -562,13 +571,13 @@ int main(int argc, char *argv[])
                 insert(event_queue, e);
                 continue;
             }
-            
+
             /*
             TAKE OFF ITEM
             */
             else if (action == TAKE_OFF_ITEM)
             {
-                take_off_item(&d); // Take off an item from the equipment
+                take_off_item(&d);      // Take off an item from the equipment
                 insert(event_queue, e); // Reinsert the player event to keep it active
                 continue;
             }
@@ -589,84 +598,103 @@ int main(int argc, char *argv[])
             }
 
             /*
-            IN RANGED ATTACK MODE
-            */
-            if (in_ranged_mode) {
-                //draw_game(&d, false, 0);
+  RANGED-ATTACK TARGETING MODE
+  -- cursor keys move the *target* only
+  -- ENTER fires (and consumes your turn)
+  -- ESC cancels (no turn consumed)
+*/
+            if (in_ranged_mode)
+            {
+                // redraw with the blue “*” cursor
+                draw_game(&d, false, 0);
+                ch = getch();
+                Action a = handle_input(ch);
 
-                if (ch == 27) { // ESC key
+                // 1) CANCEL (ESC key)
+                if (ch == 27)
+                { // ESC
                     in_ranged_mode = false;
-                    flushinp(); // Clear input buffer to avoid any leftover input
-                    insert(event_queue, e); // Reinsert the player event to keep it active
+                    insert(event_queue, e); // re-schedule THIS turn
                     continue;
                 }
 
-                if (ch == 10) { // Enter key
-                    pc_ranged_attack(&d, ranged_target_x, ranged_target_y); 
-                    in_ranged_mode = false; // Exit ranged mode
+                // 2) CONFIRM (ENTER key)
+                if (ch == 10)
+                { // ENTER
+                    // actually shoot
+                    pc_ranged_attack(&d, ranged_target_x, ranged_target_y);
+                    // schedule *next* player turn
+                    schedule_next_event(event_queue, &d.player, e->time, 1);
+                    free(e);
+                    in_ranged_mode = false;
+                    continue;
+                }
+
+                // 3) MOVE CURSOR with arrow keys
+                switch (a)
+                {
+                case MOVE_NW:
+                    if (ranged_target_x > 0 && ranged_target_y > 0)
+                    {
+                        --ranged_target_x;
+                        --ranged_target_y;
+                    }
+                    break;
+                case MOVE_N:
+                    if (ranged_target_y > 0)
+                        --ranged_target_y;
+                    break;
+                case MOVE_NE:
+                    if (ranged_target_x < BOARD_WIDTH - 1 && ranged_target_y > 0)
+                    {
+                        ++ranged_target_x;
+                        --ranged_target_y;
+                    }
+                    break;
+                case MOVE_W:
+                    if (ranged_target_x > 0)
+                        --ranged_target_x;
+                    break;
+                case MOVE_E:
+                    if (ranged_target_x < BOARD_WIDTH - 1)
+                        ++ranged_target_x;
+                    break;
+                case MOVE_SW:
+                    if (ranged_target_x > 0 && ranged_target_y < BOARD_HEIGHT - 1)
+                    {
+                        --ranged_target_x;
+                        ++ranged_target_y;
+                    }
+                    break;
+                case MOVE_S:
+                    if (ranged_target_y < BOARD_HEIGHT - 1)
+                        ++ranged_target_y;
+                    break;
+                case MOVE_SE:
+                    if (ranged_target_x < BOARD_WIDTH - 1 && ranged_target_y < BOARD_HEIGHT - 1)
+                    {
+                        ++ranged_target_x;
+                        ++ranged_target_y;
+                    }
+                    break;
+                default:
                     break;
                 }
-                
-                // Handle ranged attack target selection
-                switch (action) {
-                    case MOVE_NW:
-                        if (ranged_target_x > 0 && ranged_target_y > 0) {
-                            ranged_target_x--;
-                            ranged_target_y--;
-                        }
-                        break;
-                    case MOVE_N:
-                        if (ranged_target_y > 0) {
-                            ranged_target_y--;
-                        }
-                        break;
-                    case MOVE_NE:
-                        if (ranged_target_x < BOARD_WIDTH - 1 && ranged_target_y > 0) {
-                            ranged_target_x++;
-                            ranged_target_y--;
-                        }
-                        break;
-                    case MOVE_W:
-                        if (ranged_target_x > 0) {
-                            ranged_target_x--;
-                        }
-                        break;
-                    case MOVE_E:
-                        if (ranged_target_x < BOARD_WIDTH - 1) {
-                            ranged_target_x++;
-                        }
-                        break;
-                    case MOVE_SW:
-                        if (ranged_target_x > 0 && ranged_target_y < BOARD_HEIGHT - 1) {
-                            ranged_target_x--;
-                            ranged_target_y++;
-                        }
-                        break;
-                    case MOVE_S:
-                        if (ranged_target_y < BOARD_HEIGHT - 1) {
-                            ranged_target_y++;
-                        }
-                        break;
-                    case MOVE_SE:
-                        if (ranged_target_x < BOARD_WIDTH - 1 && ranged_target_y < BOARD_HEIGHT - 1) {
-                            ranged_target_x++;
-                            ranged_target_y++;
-                        }
-                        break;
-                    default:
-                        break;
-                }
-            }
 
+                // re-schedule same turn so no time passes while aiming
+                insert(event_queue, e);
+                continue;
+            }
 
             /*
             TOGGLE RANGED MODE
             */
-            if (action == RANGED_ATTACK) {
+            if (action == RANGED_ATTACK)
+            {
                 in_ranged_mode = true;
                 ranged_target_x = d.player.x;
                 ranged_target_y = d.player.y;
-                flushinp(); // Clear input buffer to avoid any leftover input
+                flushinp();             // Clear input buffer to avoid any leftover input
                 insert(event_queue, e); // Reinsert the player event to keep it active
                 continue;
             }
@@ -679,7 +707,7 @@ int main(int argc, char *argv[])
                 in_look_at_monster_mode = true;
                 monster_target_x = d.player.x;
                 monster_target_y = d.player.y;
-                flushinp(); // Clear input buffer to avoid any leftover input
+                flushinp();             // Clear input buffer to avoid any leftover input
                 insert(event_queue, e); // Reinsert the player event to keep it active
                 continue;
             }
@@ -760,7 +788,7 @@ int main(int argc, char *argv[])
                     run_pathfinding_methods(&d);
             }
         }
-        
+
         /*
         MONSTER'S TURN; MOVE MONSTER
         */
@@ -778,7 +806,7 @@ int main(int argc, char *argv[])
         {
             schedule_next_event(event_queue, e->actor.monster, e->time, 0);
         }
-        check_game_status(&d);  //check if move caused PC to die
+        check_game_status(&d); // check if move caused PC to die
         free(e);
     }
 
@@ -788,21 +816,21 @@ int main(int argc, char *argv[])
         draw_game_over(true, &d);
 
 game_cleanup:
-    //printf("destroying queue\n");
+    // printf("destroying queue\n");
     while (!is_empty(event_queue))
     {
         Event *e = (Event *)extract_min(event_queue);
         free(e);
     }
-    //printf("destroying min_heap\n");
+    // printf("destroying min_heap\n");
     destroy_min_heap(event_queue);
 
-    //printf("destroying dungeon\n");
-    //destroy_dungeon(&d);
+    // printf("destroying dungeon\n");
+    // destroy_dungeon(&d);
 
-    //printf("cleaning up ui\n");
+    // printf("cleaning up ui\n");
     cleanup_ui(); // Clean up ncurses UI
 
-    //printf("what the dog doing\n");
+    // printf("what the dog doing\n");
     return 0;
 }
