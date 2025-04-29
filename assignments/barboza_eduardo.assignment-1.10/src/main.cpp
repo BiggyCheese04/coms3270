@@ -581,34 +581,17 @@ int main(int argc, char *argv[])
                 insert(event_queue, e); // Reinsert the player event to keep it active
                 continue;
             }
+
             /*
-            NO ACTION; CONTINUE
+            RANGED-ATTACK TARGETING MODE
+            -- cursor keys move the *target* only
+            -- ENTER fires (and consumes your turn)
+            -- ESC cancels (no turn consumed)
             */
-            if (action == NO_ACTION)
-            {
-                Event *new_event = (Event *)malloc(sizeof(Event));
-
-                new_event->time = e->time;
-                new_event->type = ACTOR_PLAYER;
-                new_event->actor.player = &d.player;
-
-                insert(event_queue, new_event);
-                free(e);
-                continue;
-            }
-
-            /*
-  RANGED-ATTACK TARGETING MODE
-  -- cursor keys move the *target* only
-  -- ENTER fires (and consumes your turn)
-  -- ESC cancels (no turn consumed)
-*/
             if (in_ranged_mode)
             {
                 // redraw with the blue “*” cursor
-                draw_game(&d, false, 0);
-                ch = getch();
-                Action a = handle_input(ch);
+                // Action a = action;
 
                 // 1) CANCEL (ESC key)
                 if (ch == 27)
@@ -626,12 +609,12 @@ int main(int argc, char *argv[])
                     // schedule *next* player turn
                     schedule_next_event(event_queue, &d.player, e->time, 1);
                     free(e);
-                    in_ranged_mode = false;
+                    //in_ranged_mode = false;
                     continue;
                 }
 
                 // 3) MOVE CURSOR with arrow keys
-                switch (a)
+                switch (action)
                 {
                 case MOVE_NW:
                     if (ranged_target_x > 0 && ranged_target_y > 0)
@@ -691,6 +674,20 @@ int main(int argc, char *argv[])
             */
             if (action == RANGED_ATTACK)
             {
+                /*
+                Check if the player has a ranged weapon equipped.
+                */
+                if (!d.player.equipment[SLOT_RANGED]) {
+                    mvprintw(0, 0, "No ranged weapon equipped!");
+                    refresh();
+                    getch();
+                    insert(event_queue, e); // Reinsert the player event to keep it active
+                    continue;
+                }
+
+                /*
+                Fall through to ranged attack mode.
+                */
                 in_ranged_mode = true;
                 ranged_target_x = d.player.x;
                 ranged_target_y = d.player.y;
@@ -786,6 +783,22 @@ int main(int argc, char *argv[])
                 }
                 if (action != NO_ACTION)
                     run_pathfinding_methods(&d);
+            }
+
+            /*
+            NO ACTION; CONTINUE
+            */
+            if (action == NO_ACTION)
+            {
+                Event *new_event = (Event *)malloc(sizeof(Event));
+
+                new_event->time = e->time;
+                new_event->type = ACTOR_PLAYER;
+                new_event->actor.player = &d.player;
+
+                insert(event_queue, new_event);
+                free(e);
+                continue;
             }
         }
 

@@ -16,7 +16,7 @@
         }
     },
     "mounts": [
-        "source=${localWorkspaceFolder}/.rlg327,target=/root/.rlg327,type=bind"
+        "source=${containerEnv:HOME}/.rlg327,target=${containerEnv:HOME}/.rlg327,type=bind,consistency=cached"
     ],
     "postCreateCommand": "echo 'Container setup complete!'"
 }
