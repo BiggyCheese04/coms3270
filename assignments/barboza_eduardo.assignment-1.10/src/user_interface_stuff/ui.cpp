@@ -51,6 +51,7 @@ void draw_game(Dungeon *d, bool show_monster_list, int offset) {
     */
     for (int y = 0; y < BOARD_HEIGHT; y++)
     {
+        //color
         attron(COLOR_PAIR(6));
         mvaddch(y + 1, 0, '|');
         mvaddch(y + 1, BOARD_WIDTH + 1, '|');
@@ -147,7 +148,7 @@ void draw_game(Dungeon *d, bool show_monster_list, int offset) {
                 // Fallback to cell type colors
                 if (cell == '.')
                 {
-                    color = COLOR_GREEN;
+                    color = COLOR_WHITE;
                 }
                 else if (cell == '@')
                 {
