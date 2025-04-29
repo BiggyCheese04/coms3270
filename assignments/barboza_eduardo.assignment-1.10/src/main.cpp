@@ -14,6 +14,7 @@
 #include "parsing/item_parsing.h"
 #include "dungeon_related/item_instance.h"
 #include "dungeon_related/inventory.h"
+#include "dungeon_related/combat.h"
 
 /*
 HELPER METHOD TO CHECK IF BOSS IS DEFEATED

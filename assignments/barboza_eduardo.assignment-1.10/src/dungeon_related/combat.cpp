@@ -43,6 +43,33 @@ void pc_attack(Dungeon *d, int tx, int ty) {
     }
 }
 
+void pc_ranged_attack(Dungeon *d, int tx, int ty) {
+    // 1) Must have a ranged weapon equipped:
+    auto *w = d->player.equipment[SLOT_RANGED];
+    if (!w) {
+      mvprintw(0, 0, "You have no ranged weapon equipped!"); refresh(); getch();
+      return;
+    }
+    // 2) Must have line‐of‐sight:
+    if (!has_line_of_sight(d, d->player.x, d->player.y, tx, ty)) {
+      mvprintw(0, 0, "No clear shot!"); refresh(); getch();
+      return;
+    }
+    // 3) Find and damage the monster:
+    for (int i = 0; i < d->num_monsters; i++) {
+      auto &m = d->monsters[i];
+      if (m.is_alive && m.x == tx && m.y == ty) {
+        int dmg = roll_dice(w->damage);
+        m.hp -= dmg;
+        if (m.hp <= 0) {
+          check_and_resolve_collision(d, tx, ty, nullptr);
+        }
+        return;
+      }
+    }
+    mvprintw(0, 0, "No monster at (%d,%d)!", tx, ty); refresh(); getch();
+  }
+
 void monster_attack(Dungeon *d, Monster *m) {
     // Roll monster's damage once
     int dmg = roll_dice(m->damage);

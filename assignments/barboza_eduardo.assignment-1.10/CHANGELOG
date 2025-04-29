@@ -1,11 +1,150 @@
-4/21/2025 3:07pm: Updated our input.h and input.cpp files to account for new inputs for our features. Defined some enums for equipment slots in equipment.h and equipment.cpp.
-          3:50pm: Outlined inventory.h and inventory.cpp; two files which will be handling operations relating to, you guessed it, our inventory! Updated our Instance class fields and our generateInstance methods for both items and monsters. 
-          4:20pm: Updated UI for our "look at monster" mode. Fairly simple to implement as it is similar to our teleport mode. Need to hammer out some of the logic.
-          4:47pm: Working version of our "look at monster" mode! Fixed some previous bugs and now displays full info for a selected monster in a new view! Also handles attempting to target a non-monster cell, although the UI for this negative case is not pretty; will come back to this!
-          6:25pm: Working version of item pickup, wear, expunge, drop, and list equipment and items! Can now at least interact with items and see info on items we picked up in our inventory. Will need to add to our UI to display PC stats, and finish implementing "take off item".
+commit f6fccaad21a184079664d26a0c93ce3f47a7f634
+Author: Eduardo Barboza-Campos <143543047+BiggyCheese04@users.noreply.github.com>
+Date:   Mon Apr 28 07:17:07 2025 +0000
 
-4/22/2025 4:25pm: Added item inspection, take off item, and fixed some other bugs. Also added player stats to our UI; our equiped items properly effect our stats! Taking off or wearing, and dropping or expunging an item are properly handled for our inventory.
-         5:48pm: Updated game win condition; added boss_defeated() helper method in our main.cpp. We now use this methodin our main game loop conditiion insead of counting alive monsters. Our game ends in a win/lose as expected! Now, need to implement combat!
+    working on implementing ranged attack; must add methods to combat.h and combat.cpp
 
-4/23/2025 3:28pm: Implemented PC-to-NPC attacks in combat.h and combat.cpp! We now attack monsters in multiple moves using our damage and hp fields! Need to debug and implement proper Monster-To-Monster collisions/displacement to prevent monster from killing each other. We did, however, leave in the feature of instantly killing a monster when teleporting on top of a monster as this is intended as an "exploit" and aids in testing.
-          4:02pm: Implemented NPC-NPC collison handling! Our monsters do not attack each other and no longer kill each other! Also handled monster displacement!
+commit 6340be5dfa8a8d0ead945e0827c270e809ac3653
+Author: Eduardo Barboza-Campos <143543047+BiggyCheese04@users.noreply.github.com>
+Date:   Sun Apr 27 23:50:57 2025 +0000
+
+    copied .rlg327 directory for testing
+
+commit 5ccaf4a9098937980213fe526e29b513fd9e3ecc
+Author: Eduardo Barboza-Campos <143543047+BiggyCheese04@users.noreply.github.com>
+Date:   Sun Apr 27 23:35:34 2025 +0000
+
+    created folder for assignment 1.10/2
+
+commit 34094cc930901ef6524f8bf271368695b770500a
+Merge: 8161bd7 444cd06
+Author: Eduardo Barboza-Campos <143543047+BiggyCheese04@users.noreply.github.com>
+Date:   Sun Apr 27 23:30:30 2025 +0000
+
+    Merge branch 'main' of https://github.com/BiggyCheese04/COMS-3270
+
+commit 8161bd7a97df01b9fc82fb3e7da829918f2d6694
+Author: Eduardo Barboza-Campos <143543047+BiggyCheese04@users.noreply.github.com>
+Date:   Sun Apr 27 23:18:19 2025 +0000
+
+    set up codespaces for class projects
+
+commit 444cd0675c21cea3cc289f3e195aa9c5f4710a9c
+Author: Eduardo Barboza <Eduardo.BarbozaC@hotmail.com>
+Date:   Sun Apr 27 17:49:15 2025 -0500
+
+    freaky
+
+commit 131fd3b06b975961490a3c7699a646a9a28faad4
+Author: Eduardo Barboza <Eduardo.BarbozaC@hotmail.com>
+Date:   Wed Apr 23 16:35:10 2025 -0500
+
+    added assignment 1.09 - PC equipment and updated combat
+
+commit 4e828899f2a44c8373781f831ab4b9d357234ed0
+Author: Eduardo Barboza <Eduardo.BarbozaC@hotmail.com>
+Date:   Wed Apr 16 19:01:17 2025 -0500
+
+    added assignment 1.08 - monster and item loading
+
+commit a6b957df8ab2b9e01bab32aaf0080c31dd782e7e
+Author: Eduardo Barboza <Eduardo.BarbozaC@hotmail.com>
+Date:   Tue Apr 8 13:20:04 2025 -0500
+
+    added assignment 1.07 - monster and item parsing
+
+commit f2526305a1fd823c8aae1a94974116484399293b
+Author: Eduardo Barboza <Eduardo.BarbozaC@hotmail.com>
+Date:   Wed Apr 2 19:10:36 2025 -0500
+
+    fixed fog of war to render 'remembered' areas
+
+commit a5baf95d39c02f4a76d3961ed36251b7c1f77605
+Author: Eduardo Barboza <Eduardo.BarbozaC@hotmail.com>
+Date:   Wed Apr 2 17:17:35 2025 -0500
+
+    minor ui updates
+
+commit 0f6a08c1ae2bb43d9cb98d1039aa1e15b274156d
+Author: Eduardo Barboza <Eduardo.BarbozaC@hotmail.com>
+Date:   Wed Apr 2 16:35:35 2025 -0500
+
+    added assignemt 6 - "Fog of War" & Porting to C++
+
+commit e1ff05f63b5e1994d34c795bdc9c96045590531a
+Author: Eduardo Barboza <Eduardo.BarbozaC@hotmail.com>
+Date:   Tue Mar 25 16:03:03 2025 -0500
+
+    added assignment 1.05
+
+commit a879f3afd7d240c0ced69ea3a4f584d2828edeb6
+Author: Eduardo Barboza <Eduardo.BarbozaC@hotmail.com>
+Date:   Wed Mar 5 22:35:32 2025 -0600
+
+    fixed bugs for final version of 1.04 assignment
+
+commit 4f33c05977730414195ee6deccb5e9cd8669d2ec
+Author: Eduardo Barboza <Eduardo.BarbozaC@hotmail.com>
+Date:   Wed Mar 5 18:33:12 2025 -0600
+
+    finished version for assignment 1.04 - player character and monsters
+
+commit 9ea49df3c0a82d4236e02345266c313bdc7e6535
+Author: Eduardo Barboza <Eduardo.BarbozaC@hotmail.com>
+Date:   Wed Mar 5 06:13:56 2025 -0600
+
+    current assignment 1.04. Need to debug.
+
+commit 415b2379008e49c74610a1590f45eb9e9c54612d
+Author: Eduardo Barboza <Eduardo.BarbozaC@hotmail.com>
+Date:   Wed Feb 26 17:13:11 2025 -0600
+
+    reorganized file hierarchy; updated include paths to accomadate for this
+
+commit 83b7cd6afd41bfca32a7e31e220a53d782beee75
+Author: Eduardo Barboza <Eduardo.BarbozaC@hotmail.com>
+Date:   Wed Feb 26 16:48:53 2025 -0600
+
+    Refactored pathfinding methods for code reause; fixed load and save bugs; refactored print methds for code reuse.
+
+commit 1a6c314bcc7f2d27a610cabbc3acff331b522333
+Author: Eduardo Barboza <Eduardo.BarbozaC@hotmail.com>
+Date:   Wed Feb 26 04:59:23 2025 -0600
+
+    finalized code for assignment 1.03; now loads special dungeons correctly and produces correct distance maps!
+
+commit aeff7dca39bf01fb2d30675f1c1d07aa611dbbe2
+Author: Eduardo Barboza <Eduardo.BarbozaC@hotmail.com>
+Date:   Tue Feb 25 23:16:50 2025 -0600
+
+    Finished code for assignment 1.03 - pathfinding
+
+commit e9274f828f68ada3a57e06e9b04d38d815f5baad
+Author: Eduardo Barboza <Eduardo.BarbozaC@hotmail.com>
+Date:   Wed Feb 12 22:44:14 2025 -0600
+
+    Added assignment 2 - saving and loading - along with week4 class notes
+
+commit acb30749c0d2615df6084f8dd708cb450a913c31
+Author: Eduardo Barboza <Eduardo.BarbozaC@hotmail.com>
+Date:   Mon Feb 10 21:45:09 2025 -0600
+
+    added hardness, player char, and dynamic room alloc to dungeon gen and set up save_load
+
+commit a5ccdaca0dd07fc91c07237291c5422500618b3e
+Author: Eduardo Barboza <Eduardo.BarbozaC@hotmail.com>
+Date:   Tue Feb 4 23:19:45 2025 -0600
+
+    dungeon generator as of submitting assignment
+
+commit f25ef8ef3e91e1c72b395e0520879b5dbffe7947
+Author: Eduardo Barboza <Eduardo.BarbozaC@hotmail.com>
+Date:   Tue Feb 4 21:48:56 2025 -0600
+
+    backed up code
+
+commit d411aefb40f099a44a44a9ed6eb01959ca68d27b
+Author: Eduardo Barboza <Eduardo.BarbozaC@hotmail.com>
+Date:   Mon Feb 3 22:33:09 2025 -0600
+
+    test
