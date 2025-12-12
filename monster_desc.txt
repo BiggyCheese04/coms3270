@@ -1,0 +1,94 @@
+RLG327 MONSTER DESCRIPTION 1
+
+BEGIN MONSTER
+SYMB D
+COLOR RED YELLOW
+SPEED 25+0d1
+ABIL PICKUP TELE UNIQ
+HP 20000+0d1
+DAM 0+1d4
+NAME Donald Trump
+DESC
+Watch out!  He'll bludgeon your with a massive orange comb-over while
+spouting nonsense like: "I will build a great wall--and nobody builds walls
+better than me, believe me--and I'll build them very inexpensively. I will
+build a great, great wall on our southern border, and I will make Mexico pay
+for that wall. Mark my words."
+.
+RRTY 20
+END
+
+BEGIN MONSTER
+SYMB W
+COLOR GREEN
+SPEED 15+0d1
+ABIL PICKUP SMART
+HP 20000+0d1
+DAM 10+5d4
+NAME Bruce Willis
+DESC
+He doesn't have any shoes, but he'll mess up your holiday plans.  Yippee
+ki-yay, mother trucker.
+.
+RRTY 50
+END
+
+BEGIN MONSTER
+SYMB p
+COLOR WHITE
+NAME David Bowie
+DESC
+He was the human equivalent of a Google search, a portal through which you
+could step into an amazing, very different wider world. He flooded plain
+everyday reality with extraordinary, unexpected information, processing the
+details through a buoyant, mobile mind and made intellectual discovery seem
+incredibly glamorous.
+                       - Joe Coscarelli in the New York Times
+.
+ABIL UNIQ SMART ERRATIC PICKUP UNIQ
+SPEED 15+1d5
+HP 190+5d11
+DAM 9+3d8
+RRTY 30
+END
+
+BEGIN MONSTER
+SYMB S
+COLOR YELLOW
+NAME SpongeBob SquarePants
+DESC
+  "Are you ready, kids?!?!"
+  "I can't hear you!"
+
+He lives in a pineapple under the sea.  He's enormous and yellow and porous.
+And he's tired of flipping Krabby Patties and playing unofficial sidekick and
+the ocean's biggest fan to Mermaid Man.  Each of those billions of pores is
+saturated with soaked-up malevolence, and all of it is focused on you.
+
+SpongeBob rules the dungeons of 327.  He'll coat the dungeon floor with your
+blood and soak it right up to increase his power. 
+.
+ABIL UNIQ ERRATIC DESTROY TUNNEL BOSS
+SPEED 0+0d1
+HP 6666+0d666
+DAM 0+1d4
+RRTY 10
+END
+
+BEGIN MONSTER
+NAME Junior Barbarian
+SYMB p
+COLOR YELLOW
+DESC
+This is a junior barbarian.  He--or is it she?  You can't tell for sure--
+looks like... it should still be in barbarian school.  The barbarians are 
+putting them in the dungeons young these days.  It's wearing dirty, tattered
+cloth armor and wielding a wooden sword.  You have a hard time feeling
+intimidated.
+.
+SPEED 7+1d4
+DAM 0+1d4
+HP 12+2d6
+ABIL SMART
+RRTY 100
+END
