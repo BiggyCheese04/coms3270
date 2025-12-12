@@ -138,6 +138,32 @@ void create_corridors(Dungeon *d) {
     }
 }
 
+// dungeon_generator.cpp (add just above create_stairs)
+
+static void place_special_terrain(Dungeon *d)
+{
+    for (int y = 1; y < BOARD_HEIGHT-1; ++y) {
+        for (int x = 1; x < BOARD_WIDTH-1; ++x) {
+            Cell &c = d->dungeon[y][x];
+            // only on floor/corridor
+            if (c.hardness == 0 && (c.value == '.' || c.value == '#')) {
+                int r = rand() % 1000;
+                if (r < 10) {               // ~1%
+                    c.type  = TERRAIN_LAVA;
+                    c.value = '~';
+                } else if (r < 15) {        // +0.5%
+                    c.type  = TERRAIN_LAVA;
+                    c.value = '~';
+                } else if (r < 18) {        // +0.3%
+                    c.type  = TERRAIN_LAVA;
+                    c.value = '~';
+                }
+            }
+        }
+    }
+}
+
+
 /*
 Randomly place between 1 and 2 up/down stairs in our rooms
 */
@@ -211,6 +237,7 @@ void print_dungeon(Dungeon *d) {
     printf("-\n");
 }
 
+
 /*
 *Generate a new dungeon with random rooms and corridors
 */
@@ -251,6 +278,7 @@ void generate_dungeon(Dungeon *d, bool place_pc) {
 
     create_rooms(d);
     create_corridors(d);
+    place_special_terrain(d); // Add special terrain features
     create_stairs(d);
 
     if (place_pc)

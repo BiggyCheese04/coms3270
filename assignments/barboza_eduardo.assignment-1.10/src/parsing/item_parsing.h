@@ -24,9 +24,16 @@ public:
   Dice value;
   bool artifact;
   int rarity;
+
+  /*
+  FOR SPELLS
+  */
+  Dice manaCost;  // Mana cost for spells
+  int radius;     // Radius for area of effect spells - 0 if not applicable
   
   // Default constructor
-  ItemDescription() : artifact(false), rarity(0) {}
+  ItemDescription() : artifact(false), rarity(0),
+                      manaCost{0, 0, 0}, radius(0) {}
 
   // Factory method: Rolls every dice field (except damage) to generate an instance.
   ItemInstance* generateInstance() const;

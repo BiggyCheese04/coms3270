@@ -3,6 +3,8 @@
 #include <cstdlib>
 #include <ctime>
 #include <unistd.h>
+#include <utility> // for std::pair
+
 #include "dungeon_related/dungeon.h"
 #include "utils_and_features/pathfinding.h"
 #include "utils_and_features/minHeap.h"
@@ -49,6 +51,9 @@ int main(int argc, char *argv[])
     int num_monsters = 10;
     MinHeap *event_queue = nullptr;
     d.level = 1;
+
+    // init a book for casting spells
+    ItemInstance *castBook = nullptr;
 
     // Process command-line arguments.
     for (int i = 1; i < argc; i++)
@@ -207,8 +212,17 @@ int main(int argc, char *argv[])
         PLAYER EVENT; EXTRACT MINIMUM EVENT FROM QUEUE
         */
         Event *e = (Event *)extract_min(event_queue);
+
         if (e->type == ACTOR_PLAYER)
         {
+            regenerate(&d.player, e->time, PC_HP_REGEN_RATE, MANA_REGEN_RATE); // Regenerate player HP and mana
+
+            // // — Heal on moss —
+            // Cell &here = d.dungeon[d.player.y][d.player.x];
+            // if (here.type == TERRAIN_HEAL_MOSS)
+            // {
+            //     d.player.hp = std::min(d.player.hp + 2, d.player.maxHp);
+            // }
 
             /*
             RENDER GAME AND GET INPUT
@@ -609,7 +623,7 @@ int main(int argc, char *argv[])
                     // schedule *next* player turn
                     schedule_next_event(event_queue, &d.player, e->time, 1);
                     free(e);
-                    //in_ranged_mode = false;
+                    // in_ranged_mode = false;
                     continue;
                 }
 
@@ -677,7 +691,8 @@ int main(int argc, char *argv[])
                 /*
                 Check if the player has a ranged weapon equipped.
                 */
-                if (!d.player.equipment[SLOT_RANGED]) {
+                if (!d.player.equipment[SLOT_RANGED])
+                {
                     mvprintw(0, 0, "No ranged weapon equipped!");
                     refresh();
                     getch();
@@ -706,6 +721,141 @@ int main(int argc, char *argv[])
                 monster_target_y = d.player.y;
                 flushinp();             // Clear input buffer to avoid any leftover input
                 insert(event_queue, e); // Reinsert the player event to keep it active
+                continue;
+            }
+
+            if (action == CAST_SPELL)
+            {
+                // 1) Choose a spell book from inventory
+                std::vector<std::pair<int, ItemInstance *>> books;
+                if (d.player.equipment[SLOT_BOOK1])
+                    books.emplace_back(SLOT_BOOK1, d.player.equipment[SLOT_BOOK1]);
+                if (d.player.equipment[SLOT_BOOK2])
+                    books.emplace_back(SLOT_BOOK2, d.player.equipment[SLOT_BOOK2]);
+                if (books.empty())
+                {
+                    mvprintw(0, 0, "No spell books equipped!");
+                    insert(event_queue, e);
+                    continue;
+                }
+
+                // prompt for book selection
+                clear();
+                mvprintw(0, 0, "Select a spell book to cast from:");
+                for (size_t i = 0; i < books.size(); ++i)
+                {
+                    char key = 'a' + static_cast<char>(i);
+                    Dice totalDamage = books[i].second->damage;
+
+                    mvprintw(1 + static_cast<int>(i),
+                             12,
+                             "[%c] %s : Radius %d | Cost %d | Damage: %d+%dd%d",
+                             key, books[i].second->name.c_str(), books[i].second->radius, books[i].second->manaCost,
+                             totalDamage.base,
+                             totalDamage.dice,
+                             totalDamage.sides);
+                }
+                mvprintw(3, 0, "ESC to cancel");
+                refresh();
+                int choice = getch();
+
+                if (choice == 27)
+                {
+                    in_cast_mode = false;
+                    insert(event_queue, e);
+                    continue;
+                }
+
+                int idx = choice - 'a';
+                if (idx < 0 || idx >= static_cast<int>(books.size()))
+                {
+                    mvprintw(0, 0, "Invalid choice!");
+                    refresh();
+                    insert(event_queue, e);
+                    continue;
+                }
+
+                // now books[idx].second is your selected spellbook
+                castBook = books[idx].second;
+                in_cast_mode = true;
+                cast_target_x = d.player.x;
+                cast_target_y = d.player.y;
+
+                flushinp();
+                insert(event_queue, e);
+                continue;
+            }
+
+            // Later, in your “if (in_cast_mode)” block:
+            if (in_cast_mode)
+            {
+                if (ch == 27)
+                { // ESC
+                    in_cast_mode = false;
+                    insert(event_queue, e);
+                    continue;
+                }
+                if (ch == 10)
+                { // ENTER
+                    pc_cast_spell(&d, cast_target_x, cast_target_y, castBook);
+                    in_cast_mode = false; // up to you whether aim persists
+                    schedule_next_event(event_queue, &d.player, e->time, 1);
+                    free(e);
+                    continue;
+                }
+
+                // Move cursor with arrow keys
+                switch (action)
+                {
+                case MOVE_NW:
+                    if (cast_target_x > 0 && cast_target_y > 0)
+                    {
+                        --cast_target_x;
+                        --cast_target_y;
+                    }
+                    break;
+                case MOVE_N:
+                    if (cast_target_y > 0)
+                        --cast_target_y;
+                    break;
+                case MOVE_NE:
+                    if (cast_target_x < BOARD_WIDTH - 1 && cast_target_y > 0)
+                    {
+                        ++cast_target_x;
+                        --cast_target_y;
+                    }
+                    break;
+                case MOVE_W:
+                    if (cast_target_x > 0)
+                        --cast_target_x;
+                    break;
+                case MOVE_E:
+                    if (cast_target_x < BOARD_WIDTH - 1)
+                        ++cast_target_x;
+                    break;
+                case MOVE_SW:
+                    if (cast_target_x > 0 && cast_target_y < BOARD_HEIGHT - 1)
+                    {
+                        --cast_target_x;
+                        ++cast_target_y;
+                    }
+                    break;
+                case MOVE_S:
+                    if (cast_target_y < BOARD_HEIGHT - 1)
+                        ++cast_target_y;
+                    break;
+                case MOVE_SE:
+                    if (cast_target_x < BOARD_WIDTH - 1 && cast_target_y < BOARD_HEIGHT - 1)
+                    {
+                        ++cast_target_x;
+                        ++cast_target_y;
+                    }
+                    break;
+                default:
+                    break;
+                }
+
+                insert(event_queue, e);
                 continue;
             }
 
@@ -781,6 +931,10 @@ int main(int argc, char *argv[])
                 default:
                     break;
                 }
+                Cell &here = d.dungeon[d.player.y][d.player.x];
+                if (here.type == TERRAIN_LAVA) {
+                    set_message("You are on lava!");
+                }
                 if (action != NO_ACTION)
                     run_pathfinding_methods(&d);
             }
@@ -807,6 +961,8 @@ int main(int argc, char *argv[])
         */
         else
         {
+            regenerate(e->actor.monster, e->time, MONSTER_HP_REGEN_RATE, 0.0f); // Regenerate monster HP and mana
+
             move_monster(&d, e->actor.monster); // otherwise move the monster
         }
 

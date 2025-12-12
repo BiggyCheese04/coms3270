@@ -1,4 +1,3 @@
-// combat.h
 #ifndef COMBAT_H
 #define COMBAT_H
 
@@ -10,4 +9,4 @@ void pc_attack(Dungeon *d, int tx, int ty);
 // Monster attacks the player.
 void monster_attack(Dungeon *d, Monster *m);
 
-#endif // COMBAT_H
+#endif

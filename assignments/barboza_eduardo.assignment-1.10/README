@@ -1,6 +1,18 @@
-This version of the dungeon game adds equipment, item interaction, and combat to our game. Now, instead of the PC or NPCs instantly killing a character by "stomping" on them, combat is based on hp and damage. We can now also interact with items and gain stat bonuses, like damage or speed, from equiping them. Our implementation uses the ```','``` key as our item pickup command when standing on top of an item. When using commands like "wear", "take off item", "drop item", "expunge", etc., we prompt the user for an inventory slot along with key bindings. Our UI has also been updated to include some of our commands and player info ^w^.
+This version of the dungeon game adds ranged-combat, spells, mana and hp regen, simple lava tiles, and makes LIGHT items illuminate a small area around them when on the ground. 
 
-We also add a "Look at monster" function that allows us to view details for a monster and works similarly to our teleport feature. Our game win condition has also been updated to be based on slaying our "BOSS" monster (we can test this with our exploit of teleporting on top of the BOSS monster to instakill it since my "teleport" feature still instakills monsters for the sake of testing and funsies). 
+Now, when equipping a RANGED or BOOK item, we can enter a ranged combat mode. 
+
+For RANGED weapon combat mode, press the 'a' key to "aim" after equiping a RANGED item. We then enter a mode similar to our teleport and "look at monster" feature where we move a cursor to select a target. We only do damage to "valid" targets that we have a line of sight to. We select/attack a target with the "ENTER" key, or cancel with "ESC".
+
+To cast a spell with a BOOK item, press 'c' to enter "cast" mode. We are then given a prompt to choose which spellbook to use to cast our spell. Similarly we use a cursor to aim and select a target, then confirm with "ENTER" or cancel with "ESC". We also added 2 more equipment slots dedicated for our spellbooks. 
+
+- BOOK items are also given RADIUS and MANA attributes corresponding to the area of effect radius of the spell, as well as the MANA cost of casting the spell. 
+- The RADIUS is essentially the area-of-effect for our spell, allowing us to hit multiple grouped targets.
+- Our parsing/loading and "Inspect" functionalities have been updated to accomodate for these new fields. 
+
+Our dungeon seemed a bit dark, so we made it so our LIGHT items on the floor now "illuminate" a small area around themselves. 
+
+To test some of our new items and ranged combat, I included an ```object_desc.txt``` file with 3 spellbooks and 2 LIGHT items. 
 
 To run our script, run the ```make``` command to quickly compile our source code files. Then, execute with the following usage.
 
@@ -21,4 +33,3 @@ Where we have the following switches:
 
 Then, go ahead and play!
 
-Freaky

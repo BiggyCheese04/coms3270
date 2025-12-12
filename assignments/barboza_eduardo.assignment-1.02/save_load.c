@@ -1,43 +1,9 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
-//#include <stdint.h>
-//#include <winsock2.h>
-#include "dungeon.h"
-
 #include <stdint.h>
-
-#if defined(_WIN32)
-    #include <intrin.h>
-    #define htobe16(x) _byteswap_ushort(x)
-    #define htobe32(x) _byteswap_ulong(x)
-    #define htobe64(x) _byteswap_uint64(x)
-
-    #define be16toh(x) _byteswap_ushort(x)
-    #define be32toh(x) _byteswap_ulong(x)
-    #define be64toh(x) _byteswap_uint64(x)
-
-#else
-    #include <endian.h>
-#endif
-
-
-// #ifdef __linux__
-// #include <endian.h>
-// #endif
-
-// #ifdef _WIN32
-// #include <intrin.h>
-// #define htobe16(x) _byteswap_ushort(x)
-// #define htobe32(x) _byteswap_ulong(x)
-// #define htobe64(x) _byteswap_uint64(x)
-
-// #define be16toh(x) _byteswap_ushort(x)
-// #define be32toh(x) _byteswap_ulong(x)
-// #define be64toh(x) _byteswap_uint64(x)
-// #endif
-
-#
+#include <endian.h>
+#include "dungeon.h"
 
 char* get_save_path() {
     char *home_dir = getenv("HOME");
@@ -209,7 +175,7 @@ int load_dungeon(Dungeon *d) {
         d->rooms[r].y = room_data[1];
         d->rooms[r].width = room_data[2];
         d->rooms[r].height = room_data[3];
-        //printf("Room %d: (%d, %d), width: %d, height: %d\n", r, d->rooms[r].x, d->rooms[r].y, d->rooms[r].width, d->rooms[r].height);
+        printf("Room %d: (%d, %d), width: %d, height: %d\n", r, d->rooms[r].x, d->rooms[r].y, d->rooms[r].width, d->rooms[r].height);
         for (int i = d->rooms[r].y; i < d->rooms[r].y + d->rooms[r].height; i++) {
             for (int j = d->rooms[r].x; j < d->rooms[r].x + d->rooms[r].width; j++) {
                 d->dungeon[i][j].value = '.'; // Mark as part of a room

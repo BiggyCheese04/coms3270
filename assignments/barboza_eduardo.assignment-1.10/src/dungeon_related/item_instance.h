@@ -28,13 +28,21 @@ public:
     int rarity;
     bool artifact;
     std::string description;
+
+    // For spells
+    int manaCost;
+    int radius; // Radius for area of effect spells - 0 if not applicable
+
+    bool isLight;
+
     // Position of the item on the dungeon floor.
-    int x, y;
+    int x;
+    int y;
 
     ItemInstance()
       : name(""), type('*'), color(0), weight(0), hit(0), attr(0),
         value(0), dodge(0), defense(0), speed(0), rarity(0), artifact(false),
-        description(""), x(0), y(0) {}
+        description(""), manaCost(0), radius(0), x(0), y(0) {}
 
     // Destructor to clean up dynamically allocated memory, if any.
     ~ItemInstance() {}

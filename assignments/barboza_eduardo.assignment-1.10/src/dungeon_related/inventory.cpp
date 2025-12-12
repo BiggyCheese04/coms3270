@@ -35,6 +35,11 @@ static int get_slot_for_item(Dungeon *d, ItemInstance *item)
         if (!d->player.equipment[SLOT_RING2])
             return SLOT_RING2;
         return SLOT_RING1;
+    case '?':   //spellbook: pick first free
+        if (!d->player.equipment[SLOT_BOOK1])
+            return SLOT_BOOK1;
+        if (!d->player.equipment[SLOT_BOOK2])
+            return SLOT_BOOK2;
     default:
         return -1;
     }
@@ -255,11 +260,13 @@ void expunge_item(Dungeon *d)
         return;
 
     ItemInstance *item = d->player.inventory[idx];
+
+    std::string name = item->name;
     delete item;
     d->player.inventory.erase(d->player.inventory.begin() + idx);
 
     clear();
-    mvprintw(0, 0, "Expunged %s", item->name.c_str());
+    mvprintw(0, 0, "Expunged %s", name.c_str());
     mvprintw(1, 0, "Press any key to continue...");
     refresh();
     getch();
@@ -311,6 +318,16 @@ void inspect_item(Dungeon *d)
     mvprintw(l++, 0, "Dodge: %d", item->dodge);
     mvprintw(l++, 0, "Defense: %d", item->defense);
     mvprintw(l++, 0, "Speed: %d", item->speed);
+    if (item->manaCost > 0)
+    {
+        mvprintw(l++, 0, "Mana Cost: %d", item->manaCost);
+        mvprintw(l++, 0, "Radius: %d", item->radius);
+    }
+    else
+    {
+        mvprintw(l++, 0, "Mana Cost: N/A");
+        mvprintw(l++, 0, "Radius: N/A");
+    }
     mvprintw(l++, 0, "Attr: %d", item->attr);
     mvprintw(l++, 0, "Color: %d", item->color);
     mvprintw(l++, 0, "Value: %d", item->value);

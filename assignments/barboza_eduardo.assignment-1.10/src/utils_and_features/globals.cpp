@@ -17,3 +17,7 @@ int monster_target_y = 0; // Y coordinate of the monster being looked at
 bool in_ranged_mode = false;
 int ranged_target_x = 0; // X coordinate of the target for ranged attack
 int ranged_target_y = 0; // Y coordinate of the target for ranged attack
+
+bool in_cast_mode = false; // Flag to indicate if the player is in cast mode
+int cast_target_x = 0; // X coordinate of the target for casting a spell
+int cast_target_y = 0; // Y coordinate of the target for casting a spell

@@ -43,8 +43,7 @@ PARSE ITEM DESCRIPTIONS
 */
 std::vector<ItemDescription> parse_item_descriptions(const std::string &filepath)
 {
-
-    //list of items
+    // list of items
     std::vector<ItemDescription> items;
     std::ifstream infile(filepath.c_str());
 
@@ -78,23 +77,22 @@ std::vector<ItemDescription> parse_item_descriptions(const std::string &filepath
         line = trim(line);
         if (line.empty())
             continue;
-        if (line == "BEGIN OBJECT") //if we see a new item, reset the flags
+        if (line == "BEGIN OBJECT") // Start a new item
         {
             inItem = true;
             current = ItemDescription();
-
-            //reset all flags
+            // reset all flags
             gotName = gotDesc = gotType = gotColor = gotHit = gotDam = gotDodge = gotDef =
                 gotWeight = gotSpeed = gotAttr = gotVal = gotArt = gotRrty = false;
             continue;
         }
-        if (line == "END")  //if we see the end of an item, check if all fields are filled
+        if (line == "END")  // End of an item
         {
             if (gotName && gotDesc && gotType && gotColor && gotHit && gotDam &&
                 gotDodge && gotDef && gotWeight && gotSpeed && gotAttr && gotVal &&
                 gotArt && gotRrty)
             {
-                items.push_back(current);   //add the item to the list
+                items.push_back(current);
             }
             else
             {
@@ -108,19 +106,17 @@ std::vector<ItemDescription> parse_item_descriptions(const std::string &filepath
             std::istringstream iss(line);
             std::string keyword;
             iss >> keyword;
-            if (keyword == "NAME")  //name of the item
+            if (keyword == "NAME")
             {
-                if (gotName)
-                    continue;
+                if (gotName) continue;
                 std::string value;
                 getline(iss, value);
                 current.name = trim(value);
                 gotName = true;
             }
-            else if (keyword == "DESC") //description of the item
+            else if (keyword == "DESC")
             {
-                if (gotDesc)
-                    continue;
+                if (gotDesc) continue;
                 std::string desc;
                 while (getline(infile, line))
                 {
@@ -131,28 +127,25 @@ std::vector<ItemDescription> parse_item_descriptions(const std::string &filepath
                 current.description = desc;
                 gotDesc = true;
             }
-            else if (keyword == "TYPE") //item type
+            else if (keyword == "TYPE")
             {
-                if (gotType)
-                    continue;
+                if (gotType) continue;
                 std::string value;
                 getline(iss, value);
                 current.type = trim(value);
                 gotType = true;
             }
-            else if (keyword == "COLOR") //item color
+            else if (keyword == "COLOR")
             {
-                if (gotColor)
-                    continue;
+                if (gotColor) continue;
                 std::string value;
                 getline(iss, value);
                 current.color = trim(value);
                 gotColor = true;
             }
-            else if (keyword == "HIT")  //hit dice
+            else if (keyword == "HIT")
             {
-                if (gotHit)
-                    continue;
+                if (gotHit) continue;
                 std::string value;
                 getline(iss, value);
                 value = trim(value);
@@ -161,10 +154,9 @@ std::vector<ItemDescription> parse_item_descriptions(const std::string &filepath
                 else
                     gotHit = true;
             }
-            else if (keyword == "DAM")  //damage dice
+            else if (keyword == "DAM")
             {
-                if (gotDam)
-                    continue;
+                if (gotDam) continue;
                 std::string value;
                 getline(iss, value);
                 value = trim(value);
@@ -173,10 +165,9 @@ std::vector<ItemDescription> parse_item_descriptions(const std::string &filepath
                 else
                     gotDam = true;
             }
-            else if (keyword == "DODGE")    //dodge dice
+            else if (keyword == "DODGE")
             {
-                if (gotDodge)
-                    continue;
+                if (gotDodge) continue;
                 std::string value;
                 getline(iss, value);
                 value = trim(value);
@@ -189,10 +180,9 @@ std::vector<ItemDescription> parse_item_descriptions(const std::string &filepath
                     gotDodge = true;
                 }
             }
-            else if (keyword == "DEF")  //defense dice
+            else if (keyword == "DEF")
             {
-                if (gotDef)
-                    continue;
+                if (gotDef) continue;
                 std::string value;
                 getline(iss, value);
                 value = trim(value);
@@ -205,10 +195,9 @@ std::vector<ItemDescription> parse_item_descriptions(const std::string &filepath
                     gotDef = true;
                 }
             }
-            else if (keyword == "WEIGHT")   //weight dice
+            else if (keyword == "WEIGHT")
             {
-                if (gotWeight)
-                    continue;
+                if (gotWeight) continue;
                 std::string value;
                 getline(iss, value);
                 value = trim(value);
@@ -217,10 +206,9 @@ std::vector<ItemDescription> parse_item_descriptions(const std::string &filepath
                 else
                     gotWeight = true;
             }
-            else if (keyword == "SPEED")    //speed dice
+            else if (keyword == "SPEED")
             {
-                if (gotSpeed)
-                    continue;
+                if (gotSpeed) continue;
                 std::string value;
                 getline(iss, value);
                 value = trim(value);
@@ -229,10 +217,9 @@ std::vector<ItemDescription> parse_item_descriptions(const std::string &filepath
                 else
                     gotSpeed = true;
             }
-            else if (keyword == "ATTR") //attributes
+            else if (keyword == "ATTR")
             {
-                if (gotAttr)
-                    continue;
+                if (gotAttr) continue;
                 std::string value;
                 getline(iss, value);
                 value = trim(value);
@@ -243,8 +230,7 @@ std::vector<ItemDescription> parse_item_descriptions(const std::string &filepath
             }
             else if (keyword == "VAL")
             {
-                if (gotVal)
-                    continue;
+                if (gotVal) continue;
                 std::string value;
                 getline(iss, value);
                 value = trim(value);
@@ -255,18 +241,16 @@ std::vector<ItemDescription> parse_item_descriptions(const std::string &filepath
             }
             else if (keyword == "ART")
             {
-                if (gotArt)
-                    continue;
+                if (gotArt) continue;
                 std::string value;
                 getline(iss, value);
                 value = trim(value);
                 current.artifact = (value == "TRUE");
                 gotArt = true;
             }
-            else if (keyword == "RRTY")     //rarity
+            else if (keyword == "RRTY")
             {
-                if (gotRrty)
-                    continue;
+                if (gotRrty) continue;
                 std::string value;
                 getline(iss, value);
                 value = trim(value);
@@ -283,6 +267,56 @@ std::vector<ItemDescription> parse_item_descriptions(const std::string &filepath
         }
     }
     return items;
+}
+
+/*
+Define the ItemInstance class for dynamic object instances.
+*/
+class ItemInstance {
+public:
+  std::string name;
+  std::string type;
+  std::string color;
+  int weight;
+  int hit;
+  Dice damage;    // Damage remains as Dice
+  int dodge;
+  int defense;
+  int speed;
+  int attr;
+  int value;
+  bool artifact;
+  // You may later add fields for position in the dungeon, etc.
+};
+
+// Helper function to "roll" a Dice.
+static int rollDice(const Dice &d) {
+    int total = d.base;
+    for (int i = 0; i < d.dice; i++) {
+        total += (rand() % d.sides) + 1;
+    }
+    return total;
+}
+
+/*
+Factory method implementation: Roll every dice field (except damage) and
+populate a new ItemInstance.
+*/
+ItemInstance* ItemDescription::generateInstance() const {
+    ItemInstance* instance = new ItemInstance;
+    instance->name = name;
+    instance->type = type;
+    instance->color = color;
+    instance->weight  = rollDice(weight);
+    instance->hit     = rollDice(hit);
+    instance->damage  = damage;  // keep damage as Dice
+    instance->dodge   = rollDice(dodge);
+    instance->defense = rollDice(defense);
+    instance->speed   = rollDice(speed);
+    instance->attr    = rollDice(attr);
+    instance->value   = rollDice(value);
+    instance->artifact = artifact;
+    return instance;
 }
 
 /*
@@ -306,7 +340,6 @@ void print_item_descriptions(const std::vector<ItemDescription> &items)
         std::cout << it.speed.base << "+" << it.speed.dice << "d" << it.speed.sides << "\n";
         std::cout << (it.artifact ? "TRUE" : "FALSE") << "\n";
         std::cout << it.rarity << "\n";
-        std::cout << it.description << "\n";
-        std::cout << "\n";
+        std::cout << it.description << "\n\n";
     }
 }

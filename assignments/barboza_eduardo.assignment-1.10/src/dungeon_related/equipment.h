@@ -16,6 +16,8 @@ enum EquipmentSlot {
     SLOT_LIGHT,
     SLOT_RING1,
     SLOT_RING2,
+    SLOT_BOOK1,
+    SLOT_BOOK2,
     SLOT_COUNT
 };
 

@@ -1,0 +1,13 @@
+2/9/2025 5:00pm: Updated dungeon_generator to place PC in top left corner of room 0.
+         6:34pm: Added harness for each cell and made room memory allocation dynamic.
+         7:05pm: Created skeleton of save_load.c and updated Makefile.
+
+2/10/2025 8:49pm: Overhaul of dungeon_generator to use additional structs.
+                  Added Cell, Stair, Player, and Dungeon structs for modularity and extendability.
+          9:00pm: Created a simple main.c file to consolidate and test updated dungeon_generator.c.
+                  This will be useful later on when implementing load/save for displaying our dungeons. It also just makes cleans up our project code a bit :3
+
+2/12/2025 1:00pm: Updated dungeon structs again for our load/save implementation.
+          4:30pm: load_dungeon reads correct info? Having issues displaying.
+          7:00pm: load_dungeon works!!!! (took longer than I would like). Had to rename the 01.rlg327 dungeon to "dungeon" to test since current implementation looks for a file named "dungeon". I'd like to come back to this and allow filenames to be passed to load dungeons more easily.
+          9:00pm: save_dungeon seems to work! Saves in correct directory and we are able to load our generated dungeon successfully.

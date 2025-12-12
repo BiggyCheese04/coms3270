@@ -54,6 +54,8 @@ Action handle_input(int ch) {
             return PICKUP_ITEM; //pick up item at current location
         case 'a':
             return RANGED_ATTACK; //ranged attack
+        case 'c':
+            return CAST_SPELL; //cast a spell
         default:
             return NO_ACTION;
     }

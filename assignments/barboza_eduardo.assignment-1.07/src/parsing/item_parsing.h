@@ -5,15 +5,18 @@
 #include <vector>
 #include "dice.h"
 
-/// Item description structure.
-struct ItemDescription {
+// Forward declaration for the object instance class.
+class ItemInstance;
+
+class ItemDescription {
+public:
   std::string name;
   std::string description;
   std::string type;
   std::string color;
   Dice weight;
   Dice hit;
-  Dice damage;
+  Dice damage;    // Damage remains as a Dice
   Dice dodge;
   Dice defense;
   Dice speed;
@@ -21,13 +24,16 @@ struct ItemDescription {
   Dice value;
   bool artifact;
   int rarity;
+  
+  // Default constructor
+  ItemDescription() : artifact(false), rarity(0) {}
+
+  // Factory method: Rolls every dice field (except damage) to generate an instance.
+  ItemInstance* generateInstance() const;
 };
 
-// Parses the item description file at the given filepath.
+// Function prototypes to parse and print item descriptions.
 std::vector<ItemDescription> parse_item_descriptions(const std::string &filepath);
-
-// Prints each item’s fields (one per line, with a blank line between items) in the order:
-// NAME, DESC, TYPE, COLOR, HIT, DAM, DODGE, DEF, WEIGHT, SPEED, ATTR, VAL, ART, RRTY.
 void print_item_descriptions(const std::vector<ItemDescription> &items);
 
 #endif

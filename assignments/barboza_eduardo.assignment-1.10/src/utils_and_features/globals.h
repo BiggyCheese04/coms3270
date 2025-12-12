@@ -19,4 +19,9 @@ extern bool in_ranged_mode;
 extern int ranged_target_x;
 extern int ranged_target_y;
 
+//spell cast mode
+extern bool in_cast_mode;
+extern int cast_target_x;
+extern int cast_target_y;
+
 #endif // GLOBALS_H

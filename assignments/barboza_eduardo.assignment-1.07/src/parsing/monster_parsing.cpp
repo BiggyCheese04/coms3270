@@ -7,14 +7,10 @@
 
 using namespace std;
 
-// Parse a dice string in the format <base>+<dice>d<sides>, e.g. "7+1d4".
 static bool parse_dice(const std::string &str, Dice &dice)
 {
-    //detect the positions of '+' and 'd'
     size_t plusPos = str.find('+');
     size_t dPos = str.find('d');
-
-    // check for valid format
     if (plusPos == string::npos || dPos == string::npos || dPos < plusPos)
         return false;
     try
@@ -23,14 +19,14 @@ static bool parse_dice(const std::string &str, Dice &dice)
         dice.dice = stoi(str.substr(plusPos + 1, dPos - plusPos - 1));
         dice.sides = stoi(str.substr(dPos + 1));
     }
-    catch (...) //handle any exception from stoi
+    catch (...)
     {
         return false;
     }
     return true;
 }
 
-// Utility: trim whitespace.
+// Utility: Trim whitespace.
 static std::string trim(const std::string &s)
 {
     size_t start = s.find_first_not_of(" \t\r\n");
@@ -64,24 +60,19 @@ std::vector<MonsterDescription> parse_monster_descriptions(const std::string &fi
 
     MonsterDescription current;
     bool inMonster = false;
-    // Flags to detect duplicate or missing fields.
+    // Flags for required fields.
     bool gotName = false, gotDesc = false, gotSymb = false, gotColor = false,
          gotSpeed = false, gotDam = false, gotHP = false, gotRrty = false, gotAbil = false;
 
-
-    // Read each line of the file.
     while (getline(infile, line))
     {
-        line = trim(line);  // Skip empty lines.
+        line = trim(line);
         if (line.empty())
             continue;
-        if (line == "BEGIN MONSTER")    //if we see a new monster, reset the flags
+        if (line == "BEGIN MONSTER")
         {
-            //first check if we are already in a monster definition
             inMonster = true;
             current = MonsterDescription();
-
-            //reset all flags
             gotName = gotDesc = gotSymb = gotColor = gotSpeed = gotDam = gotHP = gotRrty = gotAbil = false;
             continue;
         }
@@ -90,7 +81,7 @@ std::vector<MonsterDescription> parse_monster_descriptions(const std::string &fi
             if (gotName && gotDesc && gotSymb && gotColor && gotSpeed &&
                 gotDam && gotHP && gotRrty && gotAbil)
             {
-                monsters.push_back(current);    //add the monster to the list
+                monsters.push_back(current);
             }
             else
             {
@@ -106,8 +97,7 @@ std::vector<MonsterDescription> parse_monster_descriptions(const std::string &fi
             iss >> keyword;
             if (keyword == "NAME")
             {
-                if (gotName)
-                    continue;
+                if (gotName) continue;
                 std::string value;
                 getline(iss, value);
                 current.name = trim(value);
@@ -115,8 +105,7 @@ std::vector<MonsterDescription> parse_monster_descriptions(const std::string &fi
             }
             else if (keyword == "DESC")
             {
-                if (gotDesc)
-                    continue;
+                if (gotDesc) continue;
                 std::string desc;
                 while (getline(infile, line))
                 {
@@ -127,29 +116,26 @@ std::vector<MonsterDescription> parse_monster_descriptions(const std::string &fi
                 current.description = desc;
                 gotDesc = true;
             }
-            else if (keyword == "SYMB") //monster symbol
+            else if (keyword == "SYMB")
             {
-                if (gotSymb)
-                    continue;
+                if (gotSymb) continue;
                 std::string value;
                 getline(iss, value);
                 value = trim(value);
                 current.symbol = value.empty() ? ' ' : value[0];
                 gotSymb = true;
             }
-            else if (keyword == "COLOR")    //monster color
+            else if (keyword == "COLOR")
             {
-                if (gotColor)
-                    continue;
+                if (gotColor) continue;
                 std::string value;
                 getline(iss, value);
                 current.color = trim(value);
                 gotColor = true;
             }
-            else if (keyword == "SPEED")    //monster speed
+            else if (keyword == "SPEED")
             {
-                if (gotSpeed)
-                    continue;
+                if (gotSpeed) continue;
                 std::string value;
                 getline(iss, value);
                 value = trim(value);
@@ -158,10 +144,9 @@ std::vector<MonsterDescription> parse_monster_descriptions(const std::string &fi
                 else
                     gotSpeed = true;
             }
-            else if (keyword == "DAM")  //damage dice
+            else if (keyword == "DAM")
             {
-                if (gotDam)
-                    continue;
+                if (gotDam) continue;
                 std::string value;
                 getline(iss, value);
                 value = trim(value);
@@ -170,10 +155,9 @@ std::vector<MonsterDescription> parse_monster_descriptions(const std::string &fi
                 else
                     gotDam = true;
             }
-            else if (keyword == "HP")   //hitpoints dice
+            else if (keyword == "HP")
             {
-                if (gotHP)
-                    continue;
+                if (gotHP) continue;
                 std::string value;
                 getline(iss, value);
                 value = trim(value);
@@ -182,10 +166,9 @@ std::vector<MonsterDescription> parse_monster_descriptions(const std::string &fi
                 else
                     gotHP = true;
             }
-            else if (keyword == "RRTY")     //rarity
+            else if (keyword == "RRTY")
             {
-                if (gotRrty)
-                    continue;
+                if (gotRrty) continue;
                 std::string value;
                 getline(iss, value);
                 value = trim(value);
@@ -199,10 +182,9 @@ std::vector<MonsterDescription> parse_monster_descriptions(const std::string &fi
                     std::cerr << "Error parsing RRTY: " << value << std::endl;
                 }
             }
-            else if (keyword == "ABIL")     //abilities
+            else if (keyword == "ABIL")
             {
-                if (gotAbil)
-                    continue;
+                if (gotAbil) continue;
                 std::string abilitiesLine;
                 getline(iss, abilitiesLine);
                 std::istringstream abilStream(abilitiesLine);
@@ -216,6 +198,29 @@ std::vector<MonsterDescription> parse_monster_descriptions(const std::string &fi
         }
     }
     return monsters;
+}
+
+// Helper function to roll a Dice.
+static int rollDice(const Dice &d) {
+    int total = d.base;
+    for (int i = 0; i < d.dice; i++) {
+        total += (rand() % d.sides) + 1;
+    }
+    return total;
+}
+
+/*
+Factory method for MonsterDescription.
+Since the Monster class (in dungeon.h) does not have fields for hitpoints or damage,
+we will simply roll speed and set the symbol.
+You can later extend the Monster class to hold more rolled values.
+*/
+Monster* MonsterDescription::generateInstance() const {
+    Monster* instance = new Monster;
+    instance->speed = rollDice(this->speed);
+    instance->type = this->symbol; // Use the symbol from the description
+    // Additional fields (such as hitpoints, damage, abilities, etc.) may be added later.
+    return instance;
 }
 
 /*
@@ -238,7 +243,6 @@ void print_monster_descriptions(const std::vector<MonsterDescription> &monsters)
         std::cout << "\n";
         std::cout << m.hitpoints.base << "+" << m.hitpoints.dice << "d" << m.hitpoints.sides << "\n";
         std::cout << m.damage.base << "+" << m.damage.dice << "d" << m.damage.sides << "\n";
-        std::cout << m.rarity << "\n";
-        std::cout << "\n\n";
+        std::cout << m.rarity << "\n\n";
     }
 }

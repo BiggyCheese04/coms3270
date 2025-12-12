@@ -1,11 +1,24 @@
 #include <ncurses.h>
+#include <stdlib.h>
+#include <sstream>
+#include <vector>
+#include <cmath>
+
 #include "ui.h"
 #include "../utils_and_features/globals.h"
 #include "../dungeon_related/dungeon.h"
-#include <stdlib.h>
-#include <sstream>
+#include "../dungeon_related/item_instance.h"
+#include "../dungeon_related/equipment.h"
 
-void init_ui() {
+static std::string last_message;
+
+void set_message(const std::string &msg)
+{
+    last_message = msg;
+}
+
+void init_ui()
+{
     initscr();
     cbreak();
     noecho();
@@ -14,193 +27,229 @@ void init_ui() {
     start_color();
     use_default_colors();
 
-    // Initialize color pairs
-    init_pair(COLOR_BLACK, COLOR_WHITE, COLOR_BLACK); // Render black as white
-    init_pair(COLOR_RED, COLOR_RED, COLOR_BLACK);
-    init_pair(COLOR_GREEN, COLOR_GREEN, COLOR_BLACK);
-    init_pair(COLOR_YELLOW, COLOR_YELLOW, COLOR_BLACK);
-    init_pair(COLOR_BLUE, COLOR_BLUE, COLOR_BLACK);
-    init_pair(COLOR_MAGENTA, COLOR_MAGENTA, COLOR_BLACK);
-    init_pair(COLOR_CYAN, COLOR_CYAN, COLOR_BLACK);
-    init_pair(COLOR_WHITE, COLOR_WHITE, COLOR_BLACK);
+    // Note: pair 0 is the default—don’t reassign it.
+    init_pair(1, COLOR_RED, COLOR_BLACK);
+    init_pair(2, COLOR_GREEN, COLOR_BLACK);
+    init_pair(3, COLOR_YELLOW, COLOR_BLACK);
+    init_pair(4, COLOR_BLUE, COLOR_BLACK);
+    init_pair(5, COLOR_MAGENTA, COLOR_BLACK);
+    init_pair(6, COLOR_CYAN, COLOR_BLACK);
+    init_pair(7, COLOR_WHITE, COLOR_BLACK);
 }
 
-void draw_game(Dungeon *d, bool show_monster_list, int offset) {
-    clear();
-    // Draw board border.
-    attron(COLOR_PAIR(6));
-    mvhline(0, 0, '-', BOARD_WIDTH + 2);
-    attroff(COLOR_PAIR(6));
-
-    // Visible region (5x5 window centered on PC) when fog is enabled.
-    int dispStartX = d->player.x - 2;
-    int dispStartY = d->player.y - 2;
-    int dispEndX = d->player.x + 2;
-    int dispEndY = d->player.y + 2;
-    if (dispStartX < 0)
-        dispStartX = 0;
-    if (dispStartY < 0)
-        dispStartY = 0;
-    if (dispEndX >= BOARD_WIDTH)
-        dispEndX = BOARD_WIDTH - 1;
-    if (dispEndY >= BOARD_HEIGHT)
-        dispEndY = BOARD_HEIGHT - 1;
-
-    /*
-    LOOP THROUGH BOARD
-    */
-    for (int y = 0; y < BOARD_HEIGHT; y++)
+// helper to find a monster pointer at (x,y), or nullptr
+static Monster *monster_at(Dungeon *d, int x, int y)
+{
+    for (int i = 0; i < d->num_monsters; ++i)
     {
-        //color
-        attron(COLOR_PAIR(6));
+        Monster &m = d->monsters[i];
+        if (m.is_alive && m.x == x && m.y == y)
+        {
+            return &m;
+        }
+    }
+    return nullptr;
+}
+
+// helper to find an item pointer at (x,y), or nullptr
+static ItemInstance *item_at(Dungeon *d, int x, int y)
+{
+    for (auto *it : d->items)
+    {
+        if (it->x == x && it->y == y)
+        {
+            return it;
+        }
+    }
+    return nullptr;
+}
+
+void draw_game(Dungeon *d, bool show_monster_list, int offset)
+{
+    clear();
+
+    // draw top border
+    attron(COLOR_PAIR(7));
+    mvhline(0, 0, '-', BOARD_WIDTH + 2);
+    attroff(COLOR_PAIR(7));
+
+    // compute visible window
+    int dispStartX = std::max(0, d->player.x - 2);
+    int dispStartY = std::max(0, d->player.y - 2);
+    int dispEndX = std::min(BOARD_WIDTH - 1, d->player.x + 2);
+    int dispEndY = std::min(BOARD_HEIGHT - 1, d->player.y + 2);
+
+    // precompute ground lights
+    std::vector<std::pair<int, int>> groundLights;
+    for (auto *it : d->items)
+    {
+        if (it->type == '_')
+        {
+            groundLights.emplace_back(it->x, it->y);
+        }
+    }
+
+    for (int y = 0; y < BOARD_HEIGHT; ++y)
+    {
+        // left/right borders
+        attron(COLOR_PAIR(7));
         mvaddch(y + 1, 0, '|');
         mvaddch(y + 1, BOARD_WIDTH + 1, '|');
-        attroff(COLOR_PAIR(6));
+        attroff(COLOR_PAIR(7));
 
-        for (int x = 0; x < BOARD_WIDTH; x++)
+        for (int x = 0; x < BOARD_WIDTH; ++x)
         {
             char baseCell = d->dungeon[y][x].value;
-            bool cellIsVisible = false;
-            if (fog_free_mode)
+            int terrain = d->dungeon[y][x].type;
+            bool fogFree = fog_free_mode;
+            bool cellIsVisible = fogFree || (x >= dispStartX && x <= dispEndX && y >= dispStartY && y <= dispEndY);
+
+            // check ground light
+            bool groundLit = false;
+            for (auto &gl : groundLights)
             {
-                // Fog OFF: show all cells, but do not update memory.
+                if (std::abs(gl.first - x) <= 2 && std::abs(gl.second - y) <= 2)
+                {
+                    groundLit = true;
+                    break;
+                }
+            }
+            if (!fogFree && groundLit)
+            {
                 cellIsVisible = true;
             }
-            else
+
+            // update memory only when truly visible (terrain or item)
+            if (cellIsVisible && !fogFree)
             {
-                // Fog ON: only cells within [dispStartX,dispEndX]×[dispStartY,dispEndY] are currently visible.
-                if (x >= dispStartX && x <= dispEndX && y >= dispStartY && y <= dispEndY)
-                {
-                    cellIsVisible = true;
-                }
+                d->player.memory[y][x] = baseCell;
             }
 
-            char cell;
-            if (cellIsVisible)
-            {
-                // When visible, start with the dungeon’s base value.
-                cell = baseCell;
-                // If cell is floor or corridor and no character occupies it, overlay an item.
-                bool occupied = ((x == d->player.x) && (y == d->player.y));
-                if (!occupied && (baseCell == '.' || baseCell == '#'))
-                {
-                    // Check if any item is placed here.
-                    for (auto item : d->items)
-                    {
-                        if (item->x == x && item->y == y)
-                        {
-                            cell = item->type;
-                            break;
-                        }
-                    }
-                }
-                // When fog is ON, update player's memory for visible cells.
-                if (!fog_free_mode)
-                {
-                    d->player.memory[y][x] = cell;
-                }
-            }
-            else
-            {
-                // Not visible: use player's previous memory.
-                cell = d->player.memory[y][x];
-            }
+            // find monster & decide reveal: now any visible monster is shown
+            Monster *monster = monster_at(d, x, y);
+            bool revealMonster = monster && cellIsVisible;
+            
 
-            // Set color based on the final cell symbol.
-            // Determine color based on monsters, items, or cell type
-            int color = COLOR_WHITE; // Default to white
-            Monster *monster = nullptr;
-            // Check for monster at (x, y)
-            for (int i = 0; i < d->num_monsters; ++i)
-            {
-                if (d->monsters[i].is_alive && d->monsters[i].x == x && d->monsters[i].y == y)
-                {
-                    monster = &d->monsters[i];
-                    break;
-                }
-            }
+            bool isPlayer = cellIsVisible && x == d->player.x && y == d->player.y;
 
+            // find item (only if we’re not going to draw a monster)
             ItemInstance *item = nullptr;
-            // Check for item at (x, y)
-            for (auto it : d->items)
+            if (!revealMonster && cellIsVisible)
             {
-                if (it->x == x && it->y == y)
-                {
-                    item = it;
-                    break;
-                }
+                item = item_at(d, x, y);
             }
 
-            if (monster)
+            // choose what to draw
+            char displayChar;
+            int colorPair;
+
+            if (revealMonster)
             {
-                color = monster->color;
-                if (color == COLOR_BLACK)
-                    color = COLOR_WHITE; // Render black as white
+                // monster overrides everything
+                displayChar = monster->type;
+                colorPair = monster->color == COLOR_BLACK
+                                ? 7
+                                : monster->color;
+            }
+            else if (isPlayer)
+            {
+                displayChar = '@';
+                colorPair = COLOR_YELLOW;
             }
             else if (item)
             {
-                color = item->color;
-                if (color == COLOR_BLACK)
-                    color = COLOR_WHITE;
+                // items when visible
+                displayChar = item->type;
+                colorPair = item->color == COLOR_BLACK
+                                ? 7
+                                : item->color;
             }
-            else
+            else if (cellIsVisible)
             {
-                // Fallback to cell type colors
-                if (cell == '.')
+                // terrain / PC
+                displayChar = baseCell;
+                if (displayChar == '@')
                 {
-                    color = COLOR_WHITE;
+                    colorPair = COLOR_YELLOW;
                 }
-                else if (cell == '@')
+                else if (displayChar == '.')
                 {
-                    color = COLOR_YELLOW;
+                    colorPair = 7;
                 }
-                else if (cell == '#')
+                else if (displayChar == '#')
                 {
-                    color = COLOR_BLUE;
+                    colorPair = COLOR_BLUE;
                 }
-                else if (cell == '<' || cell == '>')
+                else if (displayChar == '<' || displayChar == '>')
                 {
-                    color = COLOR_MAGENTA;
+                    colorPair = COLOR_MAGENTA;
+                }
+                else if (terrain == TERRAIN_LAVA)
+                {
+                    colorPair = COLOR_RED;
                 }
                 else
                 {
-                    color = COLOR_WHITE;
+                    colorPair = 7;
+                }
+            }
+            else
+            {
+                // fog: show memory
+                displayChar = d->player.memory[y][x];
+                if (displayChar == '@')
+                {
+                    colorPair = COLOR_YELLOW;
+                }
+                else if (displayChar == '.')
+                {
+                    colorPair = 7;
+                }
+                else if (displayChar == '#')
+                {
+                    colorPair = COLOR_BLUE;
+                }
+                else
+                {
+                    colorPair = 7;
                 }
             }
 
-            // Apply color and draw
-            attron(COLOR_PAIR(color));
-            mvaddch(y + 1, x + 1, cell);
-            attroff(COLOR_PAIR(color));
+            // draw the cell
+            attron(COLOR_PAIR(colorPair));
+            mvaddch(y + 1, x + 1, displayChar);
+            attroff(COLOR_PAIR(colorPair));
         }
     }
-    
-    //draw bottom border
-    attron(COLOR_PAIR(6));
-    mvhline(BOARD_HEIGHT + 1, 0, '-', BOARD_WIDTH + 2);
-    attroff(COLOR_PAIR(6));
 
+    // bottom border
+    attron(COLOR_PAIR(7));
+    mvhline(BOARD_HEIGHT + 1, 0, '-', BOARD_WIDTH + 2);
+    attroff(COLOR_PAIR(7));
+
+    // status line...
     {
-        //base + equpment bonuses
         int totalSpeed = d->player.speed;
         Dice totalDamage = d->player.damage;
-        for (int i = 0; i < SLOT_COUNT; i++) {
+        for (int i = 0; i < SLOT_COUNT; ++i)
+        {
             auto *it = d->player.equipment[i];
-            if (!it) continue;
-            totalSpeed += it->speed;
-            totalDamage.base += it->damage.base;
-            totalDamage.dice += it->damage.dice;
-            //we leave the sides unchanged - will still see our 1d4 
+            if (it)
+            {
+                totalSpeed += it->speed;
+                totalDamage.base += it->damage.base;
+                totalDamage.dice += it->damage.dice;
+            }
         }
         mvprintw(BOARD_HEIGHT + 2, 0,
-                "PC HP: %3d | Speed: %2d | Damage: %d+%dd%d | Floor Level: %d | Monsters Remaining: %d",
-                d->player.hp, 
-                totalSpeed,
-                totalDamage.base, 
-                totalDamage.dice,
-                totalDamage.sides,
-                d->level, 
-                count_alive_monsters(d));
+                 "PC HP:%3d Mana:%3d Speed:%2d Dmg:%d+%dd%d Lv:%d Mons:%d",
+                 d->player.hp, d->player.mana,
+                 totalSpeed,
+                 totalDamage.base,
+                 totalDamage.dice,
+                 totalDamage.sides,
+                 d->level,
+                 count_alive_monsters(d));
     }
 
     // Draw the teleport cursor if teleport mode is active.
@@ -229,30 +278,43 @@ void draw_game(Dungeon *d, bool show_monster_list, int offset) {
     extern bool in_ranged_mode;
     extern int ranged_target_x;
     extern int ranged_target_y;
-    if (in_ranged_mode) {
+    if (in_ranged_mode)
+    {
         attron(COLOR_PAIR(4) | A_BOLD); // color is blue
         mvaddch(ranged_target_y + 1, ranged_target_x + 1, '*');
         attroff(COLOR_PAIR(4) | A_BOLD);
+    }
+
+    extern bool in_cast_mode;
+    extern int cast_target_x;
+    extern int cast_target_y;
+    if (in_cast_mode)
+    {
+        // magenta color for cast mode
+        attron(COLOR_PAIR(5) | A_BOLD); // color is magenta
+        mvaddch(cast_target_y + 1, cast_target_x + 1, '*');
+        attroff(COLOR_PAIR(5) | A_BOLD);
     }
 
     if (show_monster_list)
     {
         draw_monster_list(d, offset);
     }
-    else {  //STATUS AND CONTROLS
+    else
+    { // STATUS AND CONTROLS
         mvprintw(24, 0, "w: wear item | t: take off item | i: inventory | e: equipment | m: monster list");
-        //mvprintw(25, 0, "I: inspect item | L: Look at monster");
-        
+        // mvprintw(25, 0, "I: inspect item | L: Look at monster");
+
         if (fog_free_mode)
         {
-            mvprintw(25, 0, "I: inspect item | L: Look at monster | Fog OFF (f to toggle)");
+            mvprintw(25, 0, "a: aim | c: cast spell | I: inspect item | L: Look at monster | Fog OFF (f to toggle)");
         }
         else
         {
-            mvprintw(25, 0, "I: inspect item | L: Look at monster | Fog ON (f to toggle)");
+            mvprintw(25, 0, "a: aim | c: cast spell | I: inspect item | L: Look at monster | Fog ON (f to toggle)");
         }
-        
-        //teleport status
+
+        // teleport status
         if (teleport_mode)
         {
             mvprintw(26, 0, "Teleport mode active (use movement keys, g to confirm, r for random)");
@@ -262,18 +324,29 @@ void draw_game(Dungeon *d, bool show_monster_list, int offset) {
             mvprintw(26, 0, "Press 'g' to enter teleport mode!");
         }
 
-        //look at monster status
-        if (in_look_at_monster_mode) 
+        // look at monster status
+        if (in_look_at_monster_mode)
         {
             mvprintw(27, 0, "Look at monster mode active! Confirm inspection with 't' (ESC to exit)");
         }
-
-
     }
+
+    // last‐message box
+    if (!last_message.empty())
+    {
+        int h = 3, w = COLS, y0 = LINES - h, x0 = 0;
+        WINDOW *msg = newwin(h, w, y0, x0);
+        box(msg, 0, 0);
+        mvwprintw(msg, 1, 2, "%s", last_message.c_str());
+        wrefresh(msg);
+        delwin(msg);
+    }
+
     refresh();
 }
 
-void draw_monster_info(Monster *m) {
+void draw_monster_info(Monster *m)
+{
     clear();
     int line = 0;
 
@@ -321,7 +394,8 @@ void draw_monster_info(Monster *m) {
     getch();
 }
 
-void draw_monster_list(Dungeon *d, int offset) {
+void draw_monster_list(Dungeon *d, int offset)
+{
     clear();
     int list_top = 3;
     int list_bottom = LINES - 6;
@@ -357,7 +431,8 @@ void draw_monster_list(Dungeon *d, int offset) {
     mvprintw(list_bottom + 3, 12, "Monsters Remaining: %d", count_alive_monsters(d));
 }
 
-void draw_game_over(bool victory, Dungeon *d) {
+void draw_game_over(bool victory, Dungeon *d)
+{
     clear();
     if (victory)
     {
@@ -375,6 +450,7 @@ void draw_game_over(bool victory, Dungeon *d) {
     napms(2000); // Pause to let player see the message.
 }
 
-void cleanup_ui(){
+void cleanup_ui()
+{
     endwin();
 }

@@ -12,5 +12,8 @@ const char* equipmentSlotNames[SLOT_COUNT] = {
     "Amulet",
     "Light",
     "Ring1",
-    "Ring2"
+    "Ring2",
+    "Spellbook1",
+    "Spellbook2", 
+
 };
